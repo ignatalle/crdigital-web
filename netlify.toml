@@ -16,6 +16,13 @@
   status = 301
   force = true
 
+# Demo (paso 7 de plan-demo.md): crdigitalar.com/demo muestra el sitio crdigital-demo (rama `demo` de un repo privado).
+[[redirects]]
+  from = "/demo/*"
+  to = "https://crdigital-demo.netlify.app/demo/:splat"
+  status = 200
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]

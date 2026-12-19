@@ -5,8 +5,9 @@ Sitio de la agencia: https://crdigitalar.com. **Repositorio PÚBLICO:** nunca po
 ## 🧵 Antes de trabajar
 Leer en el Project **CR-DIGITAL** de claude.ai: `bitacora.md` (el hilo), `organizacion.md` (punto Web) y `plan-web.md`. Mientras trabajás, actualizar **Estado actual** acá y agregar una entrada en `bitacora.md` del Project.
 
-## Estado actual (01/12/2026)
+## Estado actual (19/12/2026)
 - **Publicada:** v5 "tarjeta de presentación" (10/11) + foto de Ignacio (16/11, PR #1). Web terminada.
+- **🆕 Rama `demo` (PR, vista previa, SIN publicar):** botón "Probá la demo" en el caso real + regla en `netlify.toml` que muestra en `/demo/` el sitio `crdigital-demo` (`/demo/*` → `https://crdigital-demo.netlify.app/demo/:splat`, 200). Ojo: Netlify ignora la barra final al comparar, por eso no hay regla aparte para `/demo`. Funciona cuando `crdigital-demo` esté conectado a la rama `demo` de estacion-2607.
 - **Pendiente:** un retoque de diseño en una sola sesión (Igna siente que se ve "muy generada por IA"), con el skill frontend-design, en vista previa y **una sola publicación**.
 
 ## Cómo es
