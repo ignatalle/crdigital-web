@@ -287,11 +287,14 @@
 
   // Botón de WhatsApp a mano: aparece al pasar la portada y se va cuando ya se ve el contacto
   function flotante() {
-    var b = document.querySelector('.flota'), arriba = document.querySelector('.portada .boton.azul'), fin = document.getElementById('contacto'), a = true, f = false;
+    var b = document.querySelector('.flota'), arriba = document.querySelector('.portada .boton.azul'), fin = document.getElementById('contacto'), a = true, f = false, c = false;
     if (!b) return;
-    var ver = function () { b.classList.toggle('a-mano', !a && !f); };
+    var ver = function () { b.classList.toggle('a-mano', !a && !f && !c); };
     new IntersectionObserver(function (e) { a = e[e.length - 1].isIntersecting; ver(); }).observe(arriba);
     new IntersectionObserver(function (e) { f = e[e.length - 1].isIntersecting; ver(); }, { threshold: 0.02 }).observe(fin);
+    // en PC se aparta mientras está el celular del caso real, para no taparlo
+    var caso = document.querySelector('.fijo');
+    if (caso) new IntersectionObserver(function (e) { c = e[e.length - 1].isIntersecting; ver(); }).observe(caso);
   }
 
   armador(); flotante();
