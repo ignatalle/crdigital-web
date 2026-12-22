@@ -1,8 +1,8 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>CR Digital — Apps y tableros a medida para tu negocio</title>
 <meta name="description" content="Apps y tableros a medida para que manejes tu negocio sin hacer todo a mano. Ignacio Casado, CR Digital. Trabajo 100 % remoto con negocios de toda Argentina.">
 <link rel="canonical" href="https://crdigitalar.com/">
@@ -12,234 +12,227 @@
 <meta property="og:title" content="CR Digital — Apps y tableros a medida">
 <meta property="og:description" content="Para que manejes tu negocio sin hacer todo a mano y veas tus números claros desde el celular.">
 <meta property="og:url" content="https://crdigitalar.com/">
-<meta name="theme-color" content="#16181D">
+<meta property="og:image" content="https://crdigitalar.com/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#E8EFFD">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"CR Digital","url":"https://crdigitalar.com/","email":"hola@crdigitalar.com","areaServed":"AR","founder":{"@type":"Person","name":"Ignacio Casado"},"description":"Apps, tableros y automatizaciones a medida para negocios."}
 </script>
 <style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:#F9F9F7;color:#16181D;font-family:'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
-a{color:inherit}
-a:focus-visible{outline:2px solid #60A5FA;outline-offset:3px;border-radius:8px}
-h1,h2,h3,p,figure{margin:0}
-.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
-.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-0.015em}
-.serif em{font-style:italic;color:#60A5FA}
-.light .serif em{color:#2563EB}
-.muted{color:#4A505C}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:14px;text-decoration:none;font-weight:600;font-size:16px;transition:transform .15s ease,background .15s ease}
-.btn:active{transform:scale(.98)}
-.btn-blue{background:#2563EB;color:#FFFFFF}.btn-blue:hover{background:#1D4ED8}
-.btn-ghost{color:#F9F9F7;border:1px solid rgba(255,255,255,.22)}.btn-ghost:hover{background:rgba(255,255,255,.06)}
-.btn-ink{background:#16181D;color:#FFFFFF}.btn-ink:hover{background:#000}
-.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px}
-.dot{width:7px;height:7px;border-radius:4px;background:#34D399;box-shadow:0 0 0 4px rgba(52,211,153,.18)}
-.label{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#2563EB}
+@font-face{font-family:Onest;src:url(/fonts/onest.woff2) format("woff2");font-weight:200 800;font-display:swap}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol,ul,figure{margin:0;padding:0}ol,ul{list-style:none}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2{text-wrap:balance}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
 
-/* Hero */
-.hero{background:#16181D;color:#F9F9F7;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:radial-gradient(ellipse 90% 70% at 70% 60%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 90% 70% at 70% 60%,#000 30%,transparent 75%)}
-.hero-in{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding-top:28px;padding-bottom:64px}
-.hero-copy{flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:22px}
-
-/* Phone */
-.phone-col{flex:1 1 320px;display:flex;justify-content:center}
-.phone{width:300px;border-radius:40px;background:#0B0C0F;padding:10px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 40px 80px -20px rgba(37,99,235,.45),0 24px 48px -12px rgba(0,0,0,.6)}
-.screen{border-radius:31px;background:#F9F9F7;color:#16181D;overflow:hidden;display:flex;flex-direction:column}
-.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.kpi div{background:#FFFFFF;border:1px solid #DCE6FB;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:1px}
-.kpi small{font-size:11px;color:#5B6170}
-.kpi b{font-size:20px;font-weight:600;letter-spacing:-.02em}
-.kpi i{font-style:normal;font-size:11px;font-weight:600;color:#059669}
-.bars{display:flex;align-items:flex-end;gap:6px;height:72px}
-.bars span{flex:1 1 0;border-radius:4px 4px 2px 2px;background:#BFD3FB}
-.bars span.on{background:#2563EB}
-
-/* Secciones claras */
-.sec{padding:80px 0}
-.card{background:#FFFFFF;border:1px solid #E7E7E1;border-radius:20px}
-.ico{width:44px;height:44px;border-radius:12px;background:#EEF3FE;color:#2563EB;display:flex;align-items:center;justify-content:center;flex:0 0 44px}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
-.link{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;color:#1D4ED8;text-decoration:none}
-.link:hover{text-decoration:underline}
-.ba{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.chips li{font-size:13px;padding:6px 12px;border-radius:999px;background:#EEF3FE;color:#1E40AF;font-weight:500}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-.steps li{display:flex;flex-direction:column;gap:6px;padding:20px;background:#FFFFFF;border:1px solid #E7E7E1;border-radius:18px}
-.steps .n{font-family:'Instrument Serif',Georgia,serif;font-size:34px;line-height:1;color:#2563EB}
-
-@media (max-width:700px){
- .hero h1{font-size:46px !important}
- .sec h2{font-size:36px !important}
- .sec{padding:60px 0}
- .hero-copy .btn{width:100%}
- #contacto .btn{width:100%}
- .tag{display:none}
+body{--c:#2563EB;--f:#E8EFFD;--t:#10203F;background:var(--f);color:var(--t);font-size:17px;line-height:1.5;transition:background .7s,color .7s}
+.w{max-width:1280px;margin:0 auto;padding:0 22px}
+header.w{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px}
+.marca{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;font-size:18px;text-decoration:none;letter-spacing:-.02em}
+h1{font-size:clamp(40px,5.4vw,76px);line-height:.99;letter-spacing:-.05em;font-weight:700}
+h2{font-size:clamp(33px,4.4vw,60px);line-height:1.02;letter-spacing:-.045em;font-weight:700}
+h3{font-size:20px;letter-spacing:-.02em;font-weight:650}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border:0;border-radius:16px;background:var(--c);color:#fff;font-weight:650;text-decoration:none;transition:background .7s,transform .15s}
+.b:active{transform:scale(.97)}
+.b.s{min-height:44px;padding:0 18px;border-radius:12px;font-size:16px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center;padding-top:28px;padding-bottom:96px}
+.izq{display:grid;gap:26px;justify-items:start;min-width:0}
+.izq>p{font-size:19px;max-width:26em}
+.rubros{display:flex;flex-wrap:wrap;gap:8px}
+.rubros button{min-height:48px;padding:0 18px;border:0;border-radius:14px;background:rgba(255,255,255,.75);font-weight:600;transition:background .3s,color .3s,transform .2s}
+.rubros button[aria-pressed=true]{background:var(--t);color:#fff}
+.app{background:#fff;border-radius:28px;padding:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 32px;box-shadow:0 40px 80px -40px color-mix(in srgb,var(--c) 55%,transparent);min-width:0}
+.app .cab{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:650;font-size:19px;letter-spacing:-.02em}
+.app .cab span:last-child{font-size:14px;font-weight:550;color:#5C6679;letter-spacing:0}
+.total{font-size:clamp(38px,3.7vw,52px);font-weight:700;letter-spacing:-.05em;line-height:1.05;white-space:nowrap}
+.g{color:#5C6679;font-size:15px}
+.barras{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:170px;margin-top:20px;align-items:end;text-align:center;font-size:13px;color:#5C6679}
+.barras div{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;height:100%}
+.barras i{display:block;border-radius:8px;background:color-mix(in srgb,var(--c) 26%,#fff);height:calc(var(--h)*1%);transition:height .7s cubic-bezier(.3,1.4,.4,1),background .7s}
+.barras div:last-child i{background:var(--c)}
+.prods{display:grid;gap:10px;align-content:start}
+.prods li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;background:var(--f);border-radius:16px;padding:12px 12px 12px 16px;transition:background .7s}
+.prods b{font-weight:620;line-height:1.25}
+.prods small{grid-row:2;font-size:14.5px;color:#4E586B}
+.prods small.poco{color:#B3261E;font-weight:600}
+.prods button{grid-row:1/3;grid-column:2;min-height:46px;padding:0 16px;border:0;border-radius:12px;background:var(--c);color:#fff;font-weight:650;font-size:15.5px;transition:background .7s,transform .12s}
+.prods button:active{transform:scale(.93)}
+.prods button:disabled{background:#C9CFDA;color:#3D4658}
+.una{background:var(--t);color:#fff;transition:background .7s;padding:112px 0}
+.una .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+.una .txt{display:grid;gap:22px;justify-items:start}
+.una .txt p{color:rgba(255,255,255,.78);font-size:18px}
+.red{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px 110px;align-items:center}
+.red svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.red path{fill:none;stroke:rgba(255,255,255,.25);stroke-width:2}
+.red path.p{stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:26 400;stroke-dashoffset:26;opacity:0}
+.red.va path.p{animation:pulso .9s cubic-bezier(.5,0,.3,1)}
+@keyframes pulso{0%{stroke-dashoffset:26;opacity:1}100%{stroke-dashoffset:-260;opacity:1}}
+.ent{grid-row:1/4;background:#fff;color:var(--t);border-radius:22px;padding:22px;display:grid;gap:14px;position:relative;z-index:1}
+.sal{background:rgba(255,255,255,.1);border-radius:18px;padding:16px 20px;position:relative;z-index:1;transition:background .5s}
+.sal strong{display:block;font-size:25px;letter-spacing:-.03em;font-weight:650;line-height:1.2}
+.sal span{font-size:15px;color:rgba(255,255,255,.75)}
+.red.llega .sal{background:rgba(255,255,255,.24)}
+.real{padding:112px 0;background:#fff}
+.real .w{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:64px;align-items:center}
+.real .txt{display:grid;gap:22px;justify-items:start}
+.real img{display:block;width:100%;height:auto;border-radius:26px;box-shadow:0 0 0 1px #DCE2EC}
+.real p{font-size:19px;max-width:32em;color:#3D4658}
+.como{padding:112px 0}
+.como ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:44px;counter-reset:n}
+.como li{background:rgba(255,255,255,.7);border-radius:22px;padding:22px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;counter-increment:n}
+.como li::before{content:counter(n);font-size:34px;font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--c);transition:color .7s}
+.como li p{font-size:16px;margin-top:4px}
+.faq{margin-top:72px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px}
+.faq details{background:rgba(255,255,255,.7);border-radius:18px;margin-bottom:8px}
+.faq summary{padding:18px 20px;font-weight:620;font-size:18px;min-height:60px}
+.faq details p{padding:0 20px 20px;max-width:38em}
+.fin{background:var(--c);color:#fff;transition:background .7s;padding:120px 0 30px}
+.fin .w{display:grid;gap:28px;justify-items:start}
+.fin h2{font-size:clamp(42px,7vw,104px);max-width:10em}
+.fin .msg{font-size:20px;max-width:30em}
+.fin .b{background:#fff;color:var(--t)}
+.pie{margin-top:72px;font-size:15px}
+@media (max-width:960px){
+ .hero,.una .w,.real .w,.faq{grid-template-columns:minmax(0,1fr)}
+ .hero{gap:28px;padding-top:12px;padding-bottom:72px}.izq{gap:20px}
+ .rubros{flex-wrap:nowrap;overflow-x:auto;margin:0 -22px;padding:0 22px;max-width:100vw;scrollbar-width:none}.rubros::-webkit-scrollbar{display:none}
+ .rubros button{flex:none}
+ .izq>.b{order:9;width:100%}
+ .como ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .real img{max-width:330px;margin:0 auto}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@media (max-width:600px){
+ .app{grid-template-columns:minmax(0,1fr);padding:18px;gap:18px;border-radius:24px;margin:0 -8px}
+ .barras{height:96px;margin-top:12px}
+ .una,.real,.como{padding:80px 0}
+ .red{gap:12px 40px;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+ .ent{padding:16px}.ent .b{padding:0 10px;font-size:15.5px}
+ .sal{padding:12px 14px}.sal strong{font-size:19px}
+ .como ol{grid-template-columns:minmax(0,1fr)}.como li{min-height:0;flex-direction:row;justify-content:flex-start;gap:18px}
+ .fin{padding-top:88px}.b{width:100%}.b.s{width:auto}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+.real{padding:112px 0}.real .w{display:block}.real .txt{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 56px;align-items:end}.real .txt>div{display:grid;gap:18px;justify-items:start}.real .txt .g{font-size:15px;color:#5C6679}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:56px}.tres li{background:var(--f);border-radius:28px;padding:28px 28px 0;overflow:hidden;height:600px;transition:background .7s}.tres h3{font-size:24px;line-height:1.15;min-height:2.3em;letter-spacing:-.03em}.real .tres img{width:min(300px,100%);margin:20px auto 0;border-radius:22px;max-width:none}
+.sacar{padding:112px 0}.sacar h2{max-width:13em}
+.caja{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:40px;background:#fff;border-radius:28px;overflow:hidden}
+.caja>div{padding:34px;display:grid;gap:20px;align-content:start;min-width:0}
+.caja>div+div{background:color-mix(in srgb,var(--c) 9%,#fff);transition:background .7s}
+.tareas{display:flex;flex-wrap:wrap;gap:8px}
+.tareas button,.pest button{min-height:48px;padding:0 18px;border:0;border-radius:14px;background:var(--f);font-weight:600;transition:background .3s,color .3s}
+.tareas button[aria-pressed=true]{background:var(--t);color:#fff}
+.resp{min-height:5.6em;font-size:18px;color:#3D4658}.resp b{display:block;color:var(--t);font-size:23px;letter-spacing:-.03em;line-height:1.2;margin-bottom:8px;font-weight:650}
+.msj{border-top:1px solid #DCE2EC;padding-top:18px;font-size:16px;color:#3D4658}.msj span{display:block;font-size:14.5px;color:#5C6679;margin-bottom:2px}
+.horas{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.horas strong{font-size:clamp(52px,6vw,80px);line-height:1;letter-spacing:-.055em;font-weight:700}
+.cuad{display:grid;grid-template-columns:repeat(16,1fr);gap:5px}.cuad i{aspect-ratio:1;border-radius:4px;background:color-mix(in srgb,var(--c) 15%,#fff);transition:background .25s}.cuad i.on{background:var(--c)}
+.sacar label{display:grid;grid-template-columns:1fr auto;font-size:16px}.sacar label b{font-weight:650}
+input[type=range]{grid-column:1/-1;width:100%;height:44px;margin:0;accent-color:var(--c);cursor:pointer}
+.tienda{background:#1C0F19;color:#fff;padding-top:112px}.tienda .w{display:grid;gap:22px;justify-items:start;padding-bottom:40px}.tienda .w p{color:#D8C5D0;font-size:19px;max-width:34em}
+.pest{display:flex;flex-wrap:wrap;gap:8px}.pest button{background:#3D2235}.pest button[aria-pressed=true]{background:#fff;color:#3A1027}
+.dos{--p:50%;position:relative;height:min(88svh,780px);min-height:600px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.lado{position:absolute;inset:0}.cl{background:#FFEFF4;color:#3A1027}.du{background:#331A2C;clip-path:inset(0 0 0 var(--p))}
+.lado div.x{position:absolute;top:50%;transform:translateY(-50%);width:min(27vw,340px);display:grid;gap:14px}
+.lado h3{font-size:clamp(30px,3.4vw,48px);line-height:1.02;letter-spacing:-.045em;font-weight:700}.lado .x p{font-size:18px}
+.cl .x{left:max(22px,calc(50vw - 618px))}.du .x{right:max(22px,calc(50vw - 618px));text-align:right}
+.tel{position:absolute;left:50%;top:50%;height:min(78svh,690px);max-height:calc(100% - 60px);aspect-ratio:780/1400;transform:translate(-50%,-50%);border-radius:36px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}.tel img{width:100%;height:100%;display:block;-webkit-user-drag:none}
+.bar{position:absolute;inset:0 auto 0 var(--p);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(58,16,39,.25)}
+.bar button{position:absolute;left:50%;top:64%;width:64px;height:64px;margin:-32px;border-radius:50%;border:0;background:#fff;color:#3A1027;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:ew-resize;touch-action:none}.bar svg{width:30px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.izq>.ya{font-size:16px;order:10}.ya a{display:inline-block;padding:10px 0;text-underline-offset:4px;text-decoration-thickness:1px}.yo{display:flex;align-items:center;gap:16px;margin-top:26px;font-size:18px}.yo img{width:76px;height:76px;border-radius:50%;object-fit:cover}
+.flota{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9;min-height:50px;padding:0 20px;border-radius:15px;box-shadow:0 10px 30px -8px rgba(0,0,0,.5);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .7s}.flota.si{opacity:1;visibility:visible;transform:none}
+@media (hover:hover){.b:hover{filter:brightness(1.07)}}
+@media (max-width:960px){.caja{grid-template-columns:minmax(0,1fr)}.real .txt{grid-template-columns:minmax(0,1fr)}.tres{grid-template-columns:repeat(3,min(78vw,320px));overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:22px;gap:12px;margin:36px -22px 0;padding:0 22px;scrollbar-width:none}.tres::-webkit-scrollbar{display:none}.tres li{scroll-snap-align:start;height:540px;padding:22px 22px 0}.tres h3{font-size:21px}}
+@media (max-width:760px){.lado div.x{top:24px;transform:none;width:calc(50vw - 30px)}.lado h3{font-size:25px}.lado .x p{display:none}.dos{height:640px}.tel{top:112px;transform:translateX(-50%);height:500px;border-radius:28px;max-height:none}}
+@media (max-width:600px){.sacar{padding:80px 0}.caja{margin:28px -8px 0;border-radius:24px}.caja>div{padding:22px 18px}.tienda{padding-top:80px}.flota{width:auto}}
 </style>
+<script src="/js/app.js?v=7" defer></script>
 </head>
 <body>
 
-<!-- ============ HERO ============ -->
-<div class="hero">
-<header class="wrap" style="position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 18px; padding-bottom: 18px">
-<a href="/" style="display: flex; align-items: center; gap: 10px; text-decoration: none" aria-label="CR Digital, inicio">
-<svg aria-hidden="true" width="40" height="40" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="12" fill="#F9F9F7"></rect><text x="24" y="29.5" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-weight="700" font-size="19" letter-spacing="-0.5" fill="#16181D">CR</text><rect x="14" y="34" width="20" height="3.5" rx="1.75" fill="#2563EB"></rect></svg>
-<span style="display: flex; flex-direction: column; line-height: 1.1">
-<span style="font-weight: 700; font-size: 18px; letter-spacing: -0.02em">CR Digital</span>
-<span class="tag" style="font-size: 12px; color: #9CA3AF; padding-top: 2px">Soluciones digitales a medida</span>
-</span>
-</a>
-<a class="pill" href="https://wa.me/5492622650502?text=Hola%20Ignacio%2C%20vi%20tu%20web%20y%20quiero%20consultarte" style="text-decoration: none; border: 1px solid rgba(255,255,255,.22); padding: 10px 16px; font-weight: 600; min-height: 44px">Escribime</a>
-</header>
-
-<div class="wrap hero-in">
-<div class="hero-copy">
-<span class="pill" style="align-self: flex-start; background: rgba(255,255,255,.07); color: #D1D5DB; border: 1px solid rgba(255,255,255,.1)"><span class="dot" aria-hidden="true"></span>Software a medida · 100 % remoto</span>
-<h1 class="serif" style="font-size: 68px; line-height: 1.0; color: #FFFFFF">Apps y tableros a medida para que manejes tu negocio <em>sin hacer todo a mano.</em></h1>
-<p style="font-size: 18px; color: #B4B9C2; max-width: 560px">Si hoy usás cuaderno, Excel, WhatsApp o un sistema que no te muestra lo que necesitás, empezamos desde ahí.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px">
-<a class="btn btn-blue" href="https://wa.me/5492622650502?text=Hola%20Ignacio%2C%20vi%20tu%20web%20y%20quiero%20contarte%20sobre%20mi%20negocio">
-<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg>
-Contame tu caso por WhatsApp</a>
-<a class="btn btn-ghost" href="#ejemplo">Ver un caso real</a>
+<header class="w"><a class="marca" href="/" aria-label="CR Digital, inicio"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="12" fill="#F9F9F7"></rect><text x="24" y="29.5" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-weight="700" font-size="19" letter-spacing="-0.5" fill="#16181D">CR</text><rect x="14" y="34" width="20" height="3.5" rx="1.75" fill="#2563EB"></rect></svg>CR Digital</a><a class="b s" data-wa="arriba" href="https://wa.me/5492622650502?text=Hola%20Ignacio%2C%20vi%20tu%20web%20y%20quiero%20una%20app%20para%20mi%20negocio">Escribime</a></header>
+<main>
+<section class="w hero">
+<div class="izq">
+<h1>Elegí tu negocio y mirá cómo sería tu app</h1>
+<p>Hago apps y tableros a medida para que dejes el cuaderno y el Excel. A distancia, en toda Argentina.</p>
+<div class="rubros" role="group" aria-label="Elegí tu negocio"><button type="button" data-r="ferreteria" aria-pressed="true">Ferretería</button><button type="button" data-r="almacen" aria-pressed="false">Almacén</button><button type="button" data-r="ropa" aria-pressed="false">Tienda de ropa</button><button type="button" data-r="estacion" aria-pressed="false">Estación de servicio</button><button type="button" data-r="taller" aria-pressed="false">Taller</button></div>
+<a class="b" data-wa="app" href="https://wa.me/5492622650502?text=Hola%20Ignacio%2C%20vi%20tu%20web%20y%20quiero%20una%20app%20para%20mi%20negocio">Quiero una así</a>
+<p class="ya"><a href="#estaciones">Ya la usan todos los días en estaciones de servicio</a></p>
 </div>
-<div style="display: flex; align-items: center; gap: 12px; padding-top: 6px">
-<img src="/img/ignacio-casado.jpg" alt="Ignacio Casado" width="56" height="56" style="width: 56px; height: 56px; flex: 0 0 56px; border-radius: 28px; object-fit: cover; border: 2px solid rgba(255,255,255,.18)">
-<span style="font-size: 14px; line-height: 1.4; color: #B4B9C2"><b style="color: #FFFFFF">Ignacio Casado</b>, fundador. Hablás directo conmigo, de la primera charla al soporte.</span>
-</div>
-</div>
-
-<div class="phone-col">
-<figure class="phone" aria-label="Ejemplo de tablero en el celular, con datos ficticios">
-<div class="screen">
-<div style="display: flex; justify-content: space-between; align-items: center; padding: 16px 16px 6px">
-<span style="font-size: 12px; color: #5B6170">Tablero comercial</span>
-<span style="font-size: 10px; font-weight: 600; color: #1E40AF; background: #EEF3FE; padding: 3px 8px; border-radius: 999px">Datos de ejemplo</span>
-</div>
-<div style="padding: 0 16px 10px">
-<div class="serif" style="font-size: 26px; line-height: 1.1">Hoy, de un vistazo</div>
-</div>
-<div style="padding: 0 12px 12px; display: flex; flex-direction: column; gap: 10px">
-<div class="kpi">
-<div><small>Vendido ayer</small><b>$ 4,8 M</b><i>▲ 6 % vs. mes ant.</i></div>
-<div><small>Litros ayer</small><b>3.920</b><i>▲ 4 % vs. mes ant.</i></div>
-</div>
-<div style="background: #FFFFFF; border: 1px solid #DCE6FB; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; justify-content: space-between; font-size: 11px; color: #5B6170"><span>Ventas por día</span><span>Últimos 10 días</span></div>
-<div class="bars" aria-hidden="true"><span style="height: 52%"></span><span style="height: 64%"></span><span style="height: 48%"></span><span style="height: 70%"></span><span style="height: 61%"></span><span style="height: 82%"></span><span style="height: 58%"></span><span style="height: 74%"></span><span style="height: 66%"></span><span class="on" style="height: 90%"></span></div>
-</div>
-<div style="display: flex; align-items: center; gap: 10px; background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 12px; padding: 10px 12px">
-<span aria-hidden="true" style="width: 26px; height: 26px; flex: 0 0 26px; border-radius: 8px; background: #FEF3C7; color: #92400E; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">!</span>
-<span style="font-size: 12px; line-height: 1.3; color: #78350F"><b>2 alertas:</b> revisar un contador del día</span>
-</div>
-</div>
-</div>
-</figure>
-</div>
-</div>
-</div>
-
-<main class="light">
-
-<!-- ============ CASO REAL ============ -->
-<section id="ejemplo" class="sec">
-<div class="wrap" style="display: flex; flex-direction: column; gap: 26px">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
-<span class="label">Caso real · Estaciones de servicio</span>
-<h2 class="serif" style="font-size: 50px; line-height: 1.02">De la planilla de cada noche a <em>los números en el celular.</em></h2>
-</div>
-<div class="ba">
-<div class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 8px; background: #F1F1EC; border-color: #E4E4DE">
-<span style="font-size: 13px; font-weight: 600; color: #5B6170">Antes</span>
-<p style="font-size: 17px">El dueño armaba el control de ventas a mano en Excel, todas las noches.</p>
-</div>
-<div class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 8px; border: 1px solid #2563EB">
-<span style="font-size: 13px; font-weight: 600; color: #2563EB">Ahora</span>
-<p style="font-size: 17px">Sube el archivo de su sistema y él y sus socios ven ventas, comparativos, stock y alertas desde el celular, verificado contra sus propios registros.</p>
-</div>
-</div>
-<ul class="chips"><li>App instalable</li><li>Usuarios y permisos</li><li>Alertas</li><li>Respaldo diario</li></ul>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px">
-<a class="btn btn-ink" href="/demo/">Probá la demo <span aria-hidden="true">→</span></a>
-<span class="muted" style="font-size: 15px">Una estación inventada, con datos de ejemplo. Sin registrarte, desde el celular.</span>
-</div>
+<div class="app" aria-label="App de ejemplo">
+<div class="cab"><span id="nom">Tu ferretería</span><span>Ejemplo. Tocá Vender</span></div>
+<div><p class="g">Vendiste hoy</p><p class="total" id="total">$ 0</p><div class="barras" id="barras" aria-hidden="true"></div></div>
+<ul class="prods" id="prods"></ul>
 </div>
 </section>
 
-<!-- ============ QUÉ HAGO ============ -->
-<section class="sec" style="background: #FFFFFF; border-top: 1px solid #ECECE6; border-bottom: 1px solid #ECECE6">
-<div class="wrap" style="display: flex; flex-direction: column; gap: 28px">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 680px">
-<span class="label">Qué hago</span>
-<h2 class="serif" style="font-size: 50px; line-height: 1.02">¿Dónde está hoy <em>tu negocio?</em></h2>
-</div>
-<div class="grid3">
-<article class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 12px; background: #F9F9F7">
-<span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"></path><path d="M10 20V4"></path><path d="M16 20v-7"></path><path d="M22 20H2"></path></svg></span>
-<h3 style="font-size: 20px; font-weight: 600; letter-spacing: -0.01em">Tenés datos, pero no los ves claros</h3>
-<p class="muted">Un tablero que se arma con lo que ya exporta tu sistema o con tus planillas. Ventas, comparativos y alertas al día.</p>
-<a class="link" href="https://wa.me/5492622650502?text=Hola%20Ignacio%2C%20tengo%20datos%20o%20un%20sistema%20y%20quiero%20ver%20mis%20n%C3%BAmeros%20claros">Consultar por un tablero →</a>
-</article>
-<article class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 12px; background: #F9F9F7">
-<span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"></rect><path d="M10 7h4"></path><path d="M10 11h4"></path><path d="M10 15h2"></path></svg></span>
-<h3 style="font-size: 20px; font-weight: 600; letter-spacing: -0.01em">Lo manejás todo a mano</h3>
-<p class="muted">Una app simple para pedidos, clientes, stock o caja, que usás desde el celular. Lo repetitivo pasa a hacerse solo.</p>
-<a class="link" href="https://wa.me/5492622650502?text=Hola%20Ignacio%2C%20hoy%20manejo%20todo%20a%20mano%20y%20quiero%20ordenarlo">Consultar por una app →</a>
-</article>
-<article class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 12px; background: #F9F9F7">
-<span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"></path><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"></path><path d="M5 13v7h14v-7"></path></svg></span>
-<h3 style="font-size: 20px; font-weight: 600; letter-spacing: -0.01em">Estás arrancando</h3>
-<p class="muted">Tu web o tu tienda online, bien configurada desde el primer día. Cuando crezcas, sumamos la gestión.</p>
-<a class="link" href="https://wa.me/5492622650502?text=Hola%20Ignacio%2C%20estoy%20arrancando%20y%20quiero%20mi%20web%20o%20tienda%20online">Consultar por una web o tienda →</a>
-</article>
-</div>
-</div>
-</section>
+<section class="real" id="estaciones"><div class="w">
+<div class="txt"><h2>Ya funciona todos los días en estaciones de servicio</h2><div><p>El dueño armaba el control de ventas en Excel, todas las noches. Ahora sube el archivo de su sistema y él y sus socios lo ven desde el celular.</p><a class="b" href="/demo/">Probá la demo</a><p class="g">Sin registrarte. Los datos de la demo son de ejemplo.</p></div></div>
+<ul class="tres"><li><h3>Cuánto vendió y cómo viene el mes</h3><img src="/img/demo-tablero.webp" width="780" height="1400" loading="lazy" alt="Demo: litros vendidos en el mes, promedio diario y comparación con el año anterior"></li><li><h3>Qué se vende, día por día</h3><img src="/img/demo-ventas.webp" width="780" height="1400" loading="lazy" alt="Demo: ventas por día y proyección por producto"></li><li><h3>Para cuántos días alcanza cada tanque</h3><img src="/img/demo-stock.webp" width="780" height="1400" loading="lazy" alt="Demo: cuánto queda en cada tanque y para cuántos días alcanza"></li></ul>
+</div></section>
 
-<!-- ============ CÓMO TRABAJO ============ -->
-<section class="sec">
-<div class="wrap" style="display: flex; flex-direction: column; gap: 28px">
-<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
-<span class="label">Cómo trabajo</span>
-<h2 class="serif" style="font-size: 50px; line-height: 1.02">Primero te digo si lo necesitás. <em>A veces la respuesta es una planilla.</em></h2>
-<p class="muted" style="font-size: 17px">No te vendo lo más complejo: te propongo lo que tiene sentido para tu negocio hoy.</p>
-</div>
-<ol class="steps">
-<li><span class="n">01</span><b>Una charla</b><span class="muted">Me contás cómo trabajás hoy y qué te frena.</span></li>
-<li><span class="n">02</span><b>Propuesta por escrito</b><span class="muted">Qué se hace, en cuánto tiempo y cuánto cuesta. Cerrada.</span></li>
-<li><span class="n">03</span><b>Lo probás con tus datos</b><span class="muted">Antes de usarlo, verificamos que los números coincidan.</span></li>
-<li><span class="n">04</span><b>Te acompaño</b><span class="muted">Soporte, respaldo diario y ajustes. Tus datos son tuyos.</span></li>
-</ol>
-</div>
-</section>
+<section class="una"><div class="w">
+<div class="txt"><h2>Lo cargás una vez. Lo demás se acomoda solo.</h2><p>Hoy anotás la venta en un lado, el stock en otro y a la noche sumás todo. Con tu app, una carga actualiza las tres cosas.</p></div>
+<div class="red" id="red">
+<svg aria-hidden="true"></svg>
+<div class="ent"><p class="g">Venta nueva</p><h3 id="ev">Producto</h3><button class="b" type="button" id="cargar">Cargar venta</button></div>
+<div class="sal"><span>Caja del día</span><strong id="s1">$ 0</strong></div>
+<div class="sal"><span>Stock</span><strong id="s2">0</strong></div>
+<div class="sal"><span>Ventas del mes</span><strong id="s3">0</strong></div>
+</div></div></section>
 
+<section class="sacar"><div class="w">
+<h2>¿Qué te gustaría dejar de hacer a mano?</h2>
+<div class="caja"><div>
+<div class="tareas" id="tareas" role="group" aria-label="Elegí una tarea"><button type="button" data-k="0" aria-pressed="true">Cerrar la caja</button><button type="button" data-k="1" aria-pressed="false">Tomar pedidos</button><button type="button" data-k="2" aria-pressed="false">Cobrar lo que me deben</button><button type="button" data-k="3" aria-pressed="false">Revisar el stock</button></div>
+<p class="resp" id="resp" aria-live="polite"><b>La caja se compara sola</b>Ves el efectivo y las transferencias contra lo que vendiste. Si algo no cierra, lo sabés antes de irte.</p>
+<p class="msj"><span>Tu mensaje</span><span id="msj" style="font-size:16px;color:inherit;margin:0">Hola Ignacio, vi tu web y quiero una app para mi negocio.</span></p>
+<a class="b" id="enviar" data-wa="tarea" href="https://wa.me/5492622650502?text=Hola%20Ignacio%2C%20vi%20tu%20web%20y%20quiero%20una%20app%20para%20mi%20negocio">Mandar por WhatsApp</a>
+</div><div>
+<h3>¿Cuánto tiempo te lleva hoy?</h3>
+<p class="horas"><strong id="hs">16</strong><span id="hd">horas por mes, unas 2 jornadas de trabajo</span></p>
+<div class="cuad" id="cuad" aria-hidden="true"></div>
+<label>Minutos por día <b id="vm">45</b><input type="range" id="min" min="5" max="120" step="5" value="45"></label>
+<label>Días por semana <b id="vd">5</b><input type="range" id="dias" min="1" max="7" value="5"></label>
+<p class="g">Cada cuadrado es una hora. Cuánto te ahorrás depende de la tarea: lo vemos en la charla.</p>
+</div></div>
+</div></section>
+
+<section class="tienda"><div class="w"><h2>También en una tienda de ropa, de los dos lados del mostrador</h2><p>Outfit Shop vende y se administra con la misma app. Mové la barra: de un lado, lo que ve la clienta; del otro, lo que ve la dueña. Los datos son de ejemplo.</p>
+<div class="pest" id="pest" role="group" aria-label="Cambiar las pantallas"><button type="button" data-v="0" aria-pressed="true">La tienda</button><button type="button" data-v="1" aria-pressed="false">La cuenta</button><button type="button" data-v="2" aria-pressed="false">Los cobros</button></div></div>
+<div class="dos" id="dos">
+<div class="lado cl"><div class="x"><h3 id="tc">Elige y pide</h3><p id="pc">Mira las prendas desde el celular y toca “Lo quiero”.</p></div><div class="tel"><img id="ic" src="/img/outfit-tienda.webp" width="780" height="1400" loading="lazy" alt="Lo que ve la clienta"></div></div>
+<div class="lado du"><div class="x"><h3 id="td">Ve qué vendió</h3><p id="pd">Ventas, ganancia y pedidos, sin armar nada a la noche.</p></div><div class="tel"><img id="id" src="/img/outfit-admin.webp" width="780" height="1400" loading="lazy" alt="Lo que ve la dueña"></div></div>
+<div class="bar" id="bar"><button type="button" id="man" role="slider" aria-label="Mover entre lo que ve la clienta y lo que ve la dueña" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></button></div>
+</div></section>
+
+<section class="como"><div class="w">
+<h2>Primero te digo si lo necesitás</h2>
+<div class="yo"><img src="/img/ignacio-casado.jpg" alt="Ignacio Casado" width="76" height="76" loading="lazy"><p>Soy Ignacio Casado, fundador. Hablás directo conmigo, de la primera charla al soporte.</p></div>
+<ol><li><div><h3>Una charla</h3><p>Me contás cómo trabajás y qué te frena.</p></div></li><li><div><h3>Propuesta por escrito</h3><p>Qué se hace, plazo y precio. Cerrada.</p></div></li><li><div><h3>La probás con tus datos</h3><p>Verificamos que los números coincidan.</p></div></li><li><div><h3>Te acompaño</h3><p>Soporte, respaldo y los ajustes que acordemos.</p></div></li></ol>
+<div class="faq"><h2>Lo que conviene saber</h2><div>
+<details open><summary>¿Cuánto sale y cuánto tarda?</summary><p>Depende de lo que necesites. Después de la primera charla te paso una propuesta por escrito, con el plazo y el precio cerrados. Es un pago por armar la app y un abono mensual que cubre el alojamiento, el respaldo y el soporte. Hasta que la aceptes no hay ningún compromiso.</p></details>
+<details><summary>¿Tengo que cambiar el sistema que ya uso?</summary><p>No hace falta. Si tu sistema exporta un Excel u otro archivo, la app puede trabajar con eso. Lo miramos juntos antes de empezar.</p></details>
+<details><summary>¿Y si hoy llevo todo en papel?</summary><p>Empezamos por lo que más tiempo te saca, por ejemplo la caja o los pedidos, y el resto se suma después si te sirve.</p></details>
+<details><summary>¿De quién son mis datos?</summary><p>Tuyos. No los vendo ni los comparto. Si un día dejás el servicio, te los entrego en Excel.</p></details>
+<details><summary>¿Quién me atiende si algo falla?</summary><p>Yo, por WhatsApp. Respondo dentro de las 48 h hábiles, y si algo no te deja trabajar, va primero.</p></details>
+</div></div>
+</div></section>
+
+<section class="fin"><div class="w">
+<h2 id="fh">¿Armamos la de tu negocio?</h2>
+<p class="msg">Escribime y contame cómo trabajás hoy. Te respondo yo, Ignacio, dentro de las 48 h hábiles.</p>
+<a class="b" data-wa="fin" href="https://wa.me/5492622650502?text=Hola%20Ignacio%2C%20vi%20tu%20web%20y%20quiero%20una%20app%20para%20mi%20negocio">Escribime por WhatsApp</a>
+<p class="pie">CR Digital, de Ignacio Casado. Trabajo a distancia con negocios de toda Argentina. <a href="mailto:hola@crdigitalar.com">hola@crdigitalar.com</a></p>
+</div></section>
 </main>
-
-<!-- ============ CONTACTO ============ -->
-<section id="contacto" class="hero">
-<div class="wrap" style="position: relative; display: flex; flex-direction: column; gap: 18px; padding-top: 72px; padding-bottom: 64px">
-<h2 class="serif" style="font-size: 52px; line-height: 1.02; color: #FFFFFF; max-width: 760px">¿Qué te gustaría <em>dejar de hacer a mano?</em></h2>
-<p style="font-size: 17px; color: #B4B9C2">Contame tu caso en un mensaje. Te respondo yo, dentro de las 48 h hábiles.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px">
-<a class="btn btn-blue" href="https://wa.me/5492622650502?text=Hola%20Ignacio%2C%20vi%20tu%20web%20y%20quiero%20contarte%20sobre%20mi%20negocio">
-<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg>
-Escribime por WhatsApp</a>
-<a class="btn btn-ghost" href="mailto:hola@crdigitalar.com">hola@crdigitalar.com</a>
-</div>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.1); font-size: 13px; color: #8B919C">
-<span>CR Digital · Ignacio Casado · Argentina</span>
-<span>© 2026</span>
-</div>
-</div>
-</section>
-
+<a class="b flota" id="flota" data-wa="flota" href="https://wa.me/5492622650502?text=Hola%20Ignacio%2C%20estoy%20mirando%20tu%20web">WhatsApp</a>
 </body>
 </html>
