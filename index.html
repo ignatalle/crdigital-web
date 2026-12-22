@@ -151,8 +151,23 @@ input[type=range]{grid-column:1/-1;width:100%;height:44px;margin:0;accent-color:
 @media (max-width:960px){.caja{grid-template-columns:minmax(0,1fr)}.real .txt{grid-template-columns:minmax(0,1fr)}.tres{grid-template-columns:repeat(3,min(78vw,320px));overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:22px;gap:12px;margin:36px -22px 0;padding:0 22px;scrollbar-width:none}.tres::-webkit-scrollbar{display:none}.tres li{scroll-snap-align:start;height:540px;padding:22px 22px 0}.tres h3{font-size:21px}}
 @media (max-width:760px){.lado div.x{top:24px;transform:none;width:calc(50vw - 30px)}.lado h3{font-size:25px}.lado .x p{display:none}.dos{height:640px}.tel{top:112px;transform:translateX(-50%);height:500px;border-radius:28px;max-height:none}}
 @media (max-width:600px){.sacar{padding:80px 0}.caja{margin:28px -8px 0;border-radius:24px}.caja>div{padding:22px 18px}.tienda{padding-top:80px}.flota{width:auto}}
+
+[hidden]{display:none!important}
+.app{grid-template-columns:minmax(0,1fr);gap:20px}
+.solapas{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--f);border-radius:16px;padding:4px;transition:background .7s}
+.solapas button{min-height:46px;padding:0 4px;border:0;border-radius:12px;background:none;font-weight:600;font-size:16px}.solapas button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px rgba(16,32,63,.18)}
+.pans{min-height:290px}.pan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 32px}.pan.una-col{grid-template-columns:minmax(0,1fr);gap:14px;align-content:start}
+.prods button.hecho{background:none;color:#0B6B42;padding:0 6px}
+.nivel{grid-column:1;height:6px;border-radius:3px;background:#fff;margin-top:6px;overflow:hidden}.nivel i{display:block;height:100%;border-radius:3px;background:var(--c);width:calc(var(--n)*1%);transition:width .5s}.nivel.poco i{background:#B3261E}
+#lstock button{grid-row:1/4}
+.cierre{margin:0;display:grid;grid-template-columns:1fr auto;gap:0 16px}.cierre dt,.cierre dd{margin:0;padding:11px 0;border-bottom:1px solid #DCE2EC}.cierre dd{font-weight:650;text-align:right;white-space:nowrap}.cierre .t{border:0;font-size:22px;font-weight:700;letter-spacing:-.03em}
+#cerrar:disabled{background:#E1F3E9;color:#0B5A38;cursor:default;filter:none}
+.casos{padding:112px 0;background:#fff}.par{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px}
+.par article{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center;background:var(--f);border-radius:28px;padding:28px 28px 0;overflow:hidden;transition:background .7s}.par img{display:block;width:100%;height:300px;object-fit:cover;object-position:top;border-radius:18px 18px 0 0;align-self:end}.par div{display:grid;gap:12px;padding-bottom:28px}.par h3{font-size:24px;line-height:1.15;letter-spacing:-.03em}.par a{min-height:44px;display:inline-flex;align-items:center;font-weight:650;text-underline-offset:4px;justify-self:start}
+@media (max-width:1100px){.par{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.app{gap:16px}.pan{grid-template-columns:minmax(0,1fr);gap:18px}.solapas button{font-size:15px}.casos{padding:80px 0}.par{gap:12px;margin:28px -8px 0}.par article{grid-template-columns:112px minmax(0,1fr);gap:18px;padding:20px 18px 0;border-radius:24px}.par img{height:200px;border-radius:12px 12px 0 0}.par div{padding-bottom:20px}.par h3{font-size:20px}}
 </style>
-<script src="/js/app.js?v=7" defer></script>
+<script src="/js/app.js?v=8" defer></script>
 </head>
 <body>
 
@@ -162,14 +177,19 @@ input[type=range]{grid-column:1/-1;width:100%;height:44px;margin:0;accent-color:
 <div class="izq">
 <h1>Elegí tu negocio y mirá cómo sería tu app</h1>
 <p>Hago apps y tableros a medida para que dejes el cuaderno y el Excel. A distancia, en toda Argentina.</p>
-<div class="rubros" role="group" aria-label="Elegí tu negocio"><button type="button" data-r="ferreteria" aria-pressed="true">Ferretería</button><button type="button" data-r="almacen" aria-pressed="false">Almacén</button><button type="button" data-r="ropa" aria-pressed="false">Tienda de ropa</button><button type="button" data-r="estacion" aria-pressed="false">Estación de servicio</button><button type="button" data-r="taller" aria-pressed="false">Taller</button></div>
+<div class="rubros" role="group" aria-label="Elegí tu negocio"><button type="button" data-r="estacion" aria-pressed="true">Estación de servicio</button><button type="button" data-r="gastronomia" aria-pressed="false">Gastronomía</button><button type="button" data-r="ropa" aria-pressed="false">Tienda de ropa</button><button type="button" data-r="ferreteria" aria-pressed="false">Ferretería</button><button type="button" data-r="almacen" aria-pressed="false">Almacén</button><button type="button" data-r="taller" aria-pressed="false">Taller</button></div>
 <a class="b" data-wa="app" href="https://wa.me/5492622650502?text=Hola%20Ignacio%2C%20vi%20tu%20web%20y%20quiero%20una%20app%20para%20mi%20negocio">Quiero una así</a>
-<p class="ya"><a href="#estaciones">Ya la usan todos los días en estaciones de servicio</a></p>
+<p class="ya"><a id="ya" href="/demo/">Ver la demo completa de una estación</a></p>
 </div>
-<div class="app" aria-label="App de ejemplo">
-<div class="cab"><span id="nom">Tu ferretería</span><span>Ejemplo. Tocá Vender</span></div>
-<div><p class="g">Vendiste hoy</p><p class="total" id="total">$ 0</p><div class="barras" id="barras" aria-hidden="true"></div></div>
-<ul class="prods" id="prods"></ul>
+<div class="app" id="app" aria-label="Demo de la app">
+<div class="cab"><span id="nom">Tu estación de servicio</span><span>Datos de ejemplo</span></div>
+<div class="solapas" id="solapas" role="group" aria-label="Partes de la app"><button type="button" data-p="ventas" aria-pressed="true">Ventas</button><button type="button" data-p="stock" aria-pressed="false">Stock</button><button type="button" data-p="cuentas" aria-pressed="false" id="sc">Cuentas</button><button type="button" data-p="caja" aria-pressed="false">Caja</button></div>
+<div class="pans">
+<div class="pan" id="p-ventas"><div><p class="g">Vendiste hoy</p><p class="total" id="total">$ 0</p><div class="barras" id="barras" aria-hidden="true"></div></div><ul class="prods" id="prods"></ul></div>
+<div class="pan una-col" id="p-stock" hidden><ul class="prods" id="lstock"></ul><p class="g">Cuando un producto llega al mínimo que pusiste, la app te avisa.</p></div>
+<div class="pan una-col" id="p-cuentas" hidden><p class="g" id="ct"></p><ul class="prods" id="lcuentas"></ul></div>
+<div class="pan una-col" id="p-caja" hidden><dl class="cierre" id="cierre"></dl><button class="b" type="button" id="cerrar">Cerrar la caja</button></div>
+</div>
 </div>
 </section>
 
@@ -205,12 +225,17 @@ input[type=range]{grid-column:1/-1;width:100%;height:44px;margin:0;accent-color:
 </div></div>
 </div></section>
 
-<section class="tienda"><div class="w"><h2>También en una tienda de ropa, de los dos lados del mostrador</h2><p>Outfit Shop vende y se administra con la misma app. Mové la barra: de un lado, lo que ve la clienta; del otro, lo que ve la dueña. Los datos son de ejemplo.</p>
+<section class="tienda" id="tienda"><div class="w"><h2 id="th">También en una tienda de ropa, de los dos lados del mostrador</h2><p>Outfit Shop vende y se administra con la misma app. Mové la barra: de un lado, lo que ve la clienta; del otro, lo que ve la dueña. Los datos son de ejemplo.</p>
 <div class="pest" id="pest" role="group" aria-label="Cambiar las pantallas"><button type="button" data-v="0" aria-pressed="true">La tienda</button><button type="button" data-v="1" aria-pressed="false">La cuenta</button><button type="button" data-v="2" aria-pressed="false">Los cobros</button></div></div>
 <div class="dos" id="dos">
 <div class="lado cl"><div class="x"><h3 id="tc">Elige y pide</h3><p id="pc">Mira las prendas desde el celular y toca “Lo quiero”.</p></div><div class="tel"><img id="ic" src="/img/outfit-tienda.webp" width="780" height="1400" loading="lazy" alt="Lo que ve la clienta"></div></div>
 <div class="lado du"><div class="x"><h3 id="td">Ve qué vendió</h3><p id="pd">Ventas, ganancia y pedidos, sin armar nada a la noche.</p></div><div class="tel"><img id="id" src="/img/outfit-admin.webp" width="780" height="1400" loading="lazy" alt="Lo que ve la dueña"></div></div>
 <div class="bar" id="bar"><button type="button" id="man" role="slider" aria-label="Mover entre lo que ve la clienta y lo que ve la dueña" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></button></div>
+</div></section>
+
+<section class="casos" id="casos" hidden><div class="w">
+<h2>Dos apps mías que ya están en uso</h2>
+<div class="par"><article><img src="/img/demo-stock.webp" width="780" height="1400" loading="lazy" alt="Demo de la app para estaciones: stock de cada tanque"><div><h3>En estaciones de servicio</h3><p id="c1"></p><a href="/demo/">Ver la demo</a></div></article><article><img src="/img/outfit-ficha.webp" width="780" height="1400" loading="lazy" alt="Outfit Shop: ficha de una clienta con sus pedidos y su saldo"><div><h3>En Outfit Shop, tienda de ropa</h3><p id="c2"></p></div></article></div>
 </div></section>
 
 <section class="como"><div class="w">
