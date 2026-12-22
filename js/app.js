@@ -1,302 +1,129 @@
-// Efectos de la web. Sin librerías: puntos en canvas que se ordenan (de ruido a tablero).
-// Si el visitante pidió menos movimiento, todo aparece ya ordenado. Fuera de pantalla no se dibuja nada.
+// La app de ejemplo cambia según el rubro y funciona al tocarla. Sin librerías.
 (function () {
   'use strict';
-  var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.documentElement.classList.add('js');
-
-  var pesos = function (n) { return '$ ' + Math.round(n).toLocaleString('es-AR'); };
-  var suave = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
-  var semilla = 7;
-  var azar = function () { semilla = (semilla * 16807) % 2147483647; return semilla / 2147483647; };
-
-  function preparar(cv) {
-    var r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
-    cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
-    var c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0);
-    return { c: c, w: r.width, h: r.height, r: r };
-  }
-  function alVerse(el, fn) {
-    new IntersectionObserver(function (es) { fn(es[es.length - 1].isIntersecting); }, { threshold: 0.05 }).observe(el);
-  }
-
-  /* ---------- Portada: el tablero de puntos ---------- */
-  // Un comercio inventado: 30 días, 5 rubros y las horas de la semana.
-  var DIAS = [], i;
-  for (i = 0; i < 30; i++) DIAS.push(Math.round((310 + i * 6.5 + [0, -30, 10, 25, 95, 170, -60][i % 7] + (azar() - 0.5) * 50)) * 1000);
-  var RUBROS = [['Almacén', 34], ['Bebidas', 27], ['Fiambres', 18], ['Limpieza', 13], ['Otros', 8]];
-  var SEMANA = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
-  var fuerzaHora = function (d, h) { // d 0..6, h 8..22
-    var g = function (x, m, s) { return Math.exp(-(x - m) * (x - m) / (2 * s * s)); };
-    return Math.min(1, (g(h, 11.5, 1.6) * 0.7 + g(h, 19, 1.9)) * [0.55, 0.5, 0.6, 0.66, 0.86, 1, 0.42][d]);
+  var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches, $ = function (i) { return document.getElementById(i); };
+  // nombre, color, fondo, tinta, productos [nombre, precio, stock, aviso cuando quedan]
+  var R = {
+    ferreteria: ['ferretería', '#2563EB', '#E8EFFD', '#10203F', [['Tornillos, caja x100', 6900, 14, 12], ['Pintura látex 10 L', 58500, 6, 4], ['Cinta métrica 5 m', 9800, 21, 5]], [44, 58, 52, 66, 81, 95, 40]],
+    almacen: ['almacén', '#0B7A4B', '#E4F4EB', '#0C2A1D', [['Yerba 1 kg', 5400, 9, 7], ['Aceite 1,5 L', 4300, 18, 6], ['Fideos 500 g', 1650, 34, 10]], [60, 55, 62, 70, 88, 97, 46]],
+    ropa: ['tienda de ropa', '#B0246F', '#FCEAF3', '#35102A', [['Remera básica, M', 14900, 5, 4], ['Jean recto, 40', 46800, 8, 3], ['Vestido lino, S', 39500, 3, 2]], [30, 34, 48, 52, 86, 98, 42]],
+    estacion: ['estación de servicio', '#C2410C', '#FDEEE4', '#371508', [['Súper, 40 litros', 82000, 11, 9], ['Lubricante 4 L', 39900, 7, 4], ['Café y dos medialunas', 5800, 26, 6]], [72, 70, 74, 76, 92, 85, 60]],
+    taller: ['taller', '#6D3FD1', '#F0EBFC', '#20133F', [['Cambio de aceite', 64000, 8, 6], ['Pastillas de freno', 52500, 5, 3], ['Alineación y balanceo', 38000, 12, 4]], [55, 63, 60, 68, 90, 74, 20]]
   };
+  var DIA = ['Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom', 'Hoy'], actual = 'ferreteria', eligio = false, tarea = -1, midio = false, st = {}, visto = { t: 0 };
+  var TAREAS = [
+    ['cerrar la caja', 'La caja se compara sola', 'Ves el efectivo y las transferencias contra lo que vendiste. Si algo no cierra, lo sabés antes de irte.'],
+    ['tomar pedidos', 'Cada pedido en un solo lugar', 'Desde que entra hasta que lo entregás. No hay que buscarlo entre los mensajes.'],
+    ['anotar lo que me deben', 'Sabés quién te debe y cuánto', 'Anotás cada seña o pago y el saldo de cada cliente queda al día.'],
+    ['revisar el stock', 'Te avisa qué reponer', 'Ponés un mínimo por producto y la app te muestra cuáles hay que pedir.']
+  ];
+  var VISTAS = [
+    ['tienda', 'Elige y pide', 'Mira las prendas desde el celular y toca “Lo quiero”.', 'admin', 'Ve qué vendió', 'Ventas, ganancia y pedidos, sin armar nada a la noche.'],
+    ['clienta', 'Ve sus pedidos', 'Entra con su cuenta y sabe qué compró y cuánto le falta pagar.', 'ficha', 'Abre su ficha', 'Encuentra a cada clienta con sus compras y su saldo.'],
+    ['clienta', 'Sabe cuánto debe', 'Mira su saldo cuando quiere, sin preguntar.', 'caja', 'Ve lo que entró', 'Cada cobro queda anotado en la caja.']
+  ];
+  var $$ = function (n) { return '$ ' + Math.round(n).toLocaleString('es-AR'); };
+  Object.keys(R).forEach(function (k) { var u = R[k][4]; st[k] = { total: u[0][1] * 4 + u[1][1] * 2 + u[2][1] * 5, n: 311, s: u.map(function (p) { return p[2]; }) }; });
 
-  function portada() {
-    var cv = document.getElementById('puntos'), zona = document.getElementById('grafico');
-    if (!cv || !zona) return;
-    var lectura = document.getElementById('lectura'), botones = [].slice.call(document.querySelectorAll('[data-vista]'));
-    var L, z, P = [], vista = 'dias', inicio = 0, corriendo = false, visible = true, raton = null, marcado = -1, paso, rotulos = 0;
-    var dur = 1300;
-
-    var valorEn = function (u) { // curva suave entre días
-      var x = u * 29, a = Math.floor(x), b = Math.min(29, a + 1), t = x - a; t = t * t * (3 - 2 * t);
-      return DIAS[a] + (DIAS[b] - DIAS[a]) * t;
+  function contar(el, de, a) {
+    if (quieto || de === a) { el.textContent = $$(a); return; }
+    var t0 = performance.now(), id = el._id = (el._id || 0) + 1;
+    (function paso(t) { if (el._id !== id) return; var k = Math.max(0, Math.min(1, (t - t0) / 650)); k = 1 - Math.pow(1 - k, 3); el.textContent = $$(de + (a - de) * k); if (k < 1) requestAnimationFrame(paso); })(t0);
+  }
+  function pintar() {
+    var r = R[actual], s = st[actual], b = $('barras').children, li = $('prods').children;
+    contar($('total'), visto.t, s.total); visto.t = s.total;
+    r[5].forEach(function (h, i) { b[i].firstChild.style.setProperty('--h', i === 6 ? Math.min(100, h + (s.n - 311) * 6) : h); });
+    r[4].forEach(function (p, i) {
+      var q = s.s[i], m = li[i].querySelector('small'), poco = q <= p[3];
+      m.textContent = q === 0 ? 'Sin stock' : poco ? 'Quedan ' + q + ', conviene pedir' : $$(p[1]) + ', quedan ' + q;
+      m.className = poco ? 'poco' : ''; li[i].querySelector('button').disabled = q === 0;
+    });
+    $('s1').textContent = $$(s.total); $('s2').textContent = s.s[1] ? 'Quedan ' + s.s[1] : 'Sin stock'; $('s3').textContent = s.n + ' ventas';
+    $('cargar').disabled = s.s[1] === 0; $('cargar').textContent = s.s[1] ? 'Cargar venta' : 'Sin stock';
+  }
+  function vender(i) { var s = st[actual]; if (!s.s[i]) return; s.s[i]--; s.n++; s.total += R[actual][4][i][1]; pintar(); }
+  function elegir(k) {
+    actual = k; var r = R[k], e = document.body.style;
+    e.setProperty('--c', r[1]); e.setProperty('--f', r[2]); e.setProperty('--t', r[3]);
+    document.querySelector('meta[name=theme-color]').content = r[2];
+    [].forEach.call(document.querySelectorAll('[data-r]'), function (b) { b.setAttribute('aria-pressed', b.dataset.r === k); });
+    $('nom').textContent = 'Tu ' + r[0]; $('fh').textContent = '¿Armamos la de tu ' + (eligio ? r[0] : 'negocio') + '?'; $('ev').textContent = r[4][1][0];
+    $('prods').innerHTML = r[4].map(function (p, i) { return '<li><b>' + p[0] + '</b><small></small><button type="button" data-i="' + i + '" aria-label="Vender ' + p[0] + '">Vender</button></li>'; }).join('');
+    mensajes();
+    pintar();
+  }
+  // Cada botón manda un texto distinto: así se sabe de dónde vino, sin medir a nadie. Solo dice lo que la persona tocó.
+  function mensajes() {
+    var n = R[actual][0], tengo = eligio ? ' Tengo ' + (actual === 'almacen' || actual === 'taller' ? 'un ' : 'una ') + n + '.' : '';
+    var h = horas(), T = {
+      arriba: 'Hola Ignacio, vi tu web y quiero consultarte.' + tengo,
+      app: 'Hola Ignacio, probé la app de ejemplo de tu web.' + tengo + ' Quiero una así para mi negocio.',
+      tarea: 'Hola Ignacio, vi tu web.' + tengo + (tarea < 0 ? ' Quiero una app para mi negocio.' : ' Quiero dejar de ' + TAREAS[tarea][0] + ' a mano.') + (midio ? ' Hoy me lleva unas ' + h + ' horas por mes.' : ''),
+      flota: 'Hola Ignacio, estoy mirando tu web y te quiero hacer una consulta.' + tengo,
+      fin: 'Hola Ignacio, vi tu web y quiero contarte cómo trabajo.' + tengo + ' ¿Cómo empezamos?'
     };
-    var max = Math.max.apply(null, DIAS);
-
-    function destinos(v) {
-      var out = [], cols = Math.floor(z.w / paso), filas = Math.floor((z.h - 26) / paso), x, y, base = z.y + z.h - 26, n, k;
-      if (v === 'dias') {
-        for (x = 0; x < cols; x++) {
-          n = Math.max(2, Math.round(valorEn(x / (cols - 1)) / max * filas));
-          for (y = 0; y < n; y++) out.push([z.x + (x + 0.5) * paso, base - (y + 0.5) * paso, y === n - 1 ? 2.3 : 1.2 + 0.7 * y / n, y === n - 1 ? 1 : 0.2 + 0.7 * Math.pow(y / n, 1.5), x / (cols - 1)]);
-        }
-      } else if (v === 'rubros') {
-        var hueco = Math.max(2, Math.round(cols * 0.05)), ancho = Math.floor((cols + hueco) / 5);
-        for (k = 0; k < 5; k++) {
-          n = Math.round(RUBROS[k][1] / 34 * filas);
-          for (x = 0; x < ancho - hueco; x++) for (y = 0; y < n; y++)
-            out.push([z.x + (k * ancho + x + 0.5) * paso, base - (y + 0.5) * paso, y === n - 1 ? 2.3 : 1.75, y === n - 1 ? 1 : 0.8 - k * 0.13, k / 5]);
-        }
-      } else {
-        for (x = 0; x < cols; x++) for (y = 0; y < filas; y++) {
-          var f = fuerzaHora(Math.min(6, Math.floor(y / filas * 7)), 8 + x / (cols - 1) * 14);
-          out.push([z.x + (x + 0.5) * paso, base - (filas - y - 0.5) * paso, 0.8 + f * 2.3, 0.2 + f * 0.8, x / cols]);
-        }
-      }
-      return out;
-    }
-
-    function medir() {
-      L = preparar(cv);
-      var q = zona.getBoundingClientRect();
-      z = { x: q.left - L.r.left, y: q.top - L.r.top, w: q.width, h: q.height };
-      paso = z.w < 600 ? 7.5 : 9;
-    }
-    function armar(v, desdeRuido) {
-      var D = destinos(v), n = Math.max(D.length, P.length), j, p, d;
-      for (j = P.length; j < n; j++) P.push({ x: azar() * L.w, y: azar() * L.h, r: 0.6 + azar(), a: 0.12 + azar() * 0.3, ox: 0, oy: 0, vx: 0, vy: 0 });
-      // mezclar un poco para que no se vean "filas" viajando
-      for (j = 0; j < n; j++) {
-        p = P[j]; d = D[j] || null;
-        p.sx = p.x; p.sy = p.y; p.sr = p.r; p.sa = p.a;
-        if (d) { p.tx = d[0]; p.ty = d[1]; p.tr = d[2]; p.ta = d[3]; p.d = d[4] * 700 + azar() * 260; }
-        else { p.tx = z.x + azar() * z.w; p.ty = z.y + azar() * z.h; p.tr = 0; p.ta = 0; p.d = azar() * 400; }
-        p.c = (azar() - 0.5) * (desdeRuido ? 90 : 46);
-      }
-      vista = v; marcado = -1; inicio = performance.now() + (desdeRuido ? 250 : 0); rotulos = 0;
-      leer(-1);
-      if (quieto) { inicio = -1e5; }
-      arrancar();
-    }
-    function leer(j) {
-      var t;
-      if (vista === 'dias') { var m = j < 0 ? DIAS.indexOf(max) : j; t = (j < 0 ? 'Tu mejor día fue el ' + (m + 1) : 'Día ' + (m + 1)) + ': ' + pesos(DIAS[m]); }
-      else if (vista === 'rubros') { var k = j < 0 ? 0 : j; t = RUBROS[k][0] + (j < 0 ? ' va primero: ' : ': ') + RUBROS[k][1] + ' % de las ventas'; }
-      else if (j < 0) t = 'Tu hora fuerte: sábado a las 19';
-      else { var d = Math.floor(j / 100), h = j % 100, f = fuerzaHora(d, h); t = SEMANA[d] + ' a las ' + h + ' h: ' + (f > 0.7 ? 'muy fuerte' : f > 0.4 ? 'movido' : f > 0.18 ? 'tranquilo' : 'casi nadie'); }
-      if (lectura.textContent !== t) lectura.textContent = t;
-    }
-    function apuntar() {
-      var j = -1;
-      if (raton && raton.y > z.y - 10 && raton.y < z.y + z.h && raton.x >= z.x && raton.x <= z.x + z.w) {
-        var u = (raton.x - z.x) / z.w;
-        if (vista === 'dias') j = Math.min(29, Math.round(u * 29));
-        else if (vista === 'rubros') j = Math.min(4, Math.floor(u * 5));
-        else j = Math.max(0, Math.min(6, Math.floor((raton.y - z.y) / (z.h - 26) * 7))) * 100 + Math.round(8 + u * 14);
-      }
-      if (j !== marcado) { marcado = j; leer(j); }
-    }
-
-    function cuadro(t) {
-      var c = L.c, vivo = false, j, p, k, dx, dy, q, f, grupos = {}, llave;
-      c.clearRect(0, 0, L.w, L.h);
-      for (j = 0; j < P.length; j++) {
-        p = P[j];
-        k = (t - inicio - p.d) / dur;
-        if (k < 1) {
-          vivo = true;
-          if (k <= 0) { // todavía es ruido: flota apenas
-            p.x = p.sx + Math.sin(t / 900 + j) * 3; p.y = p.sy + Math.cos(t / 1100 + j * 1.7) * 3;
-          } else {
-            q = suave(k); f = Math.sin(Math.PI * k) * p.c;
-            p.x = p.sx + (p.tx - p.sx) * q + f; p.y = p.sy + (p.ty - p.sy) * q - f * 0.6;
-            p.r = p.sr + (p.tr - p.sr) * q; p.a = p.sa + (p.ta - p.sa) * q;
-          }
-        } else { p.x = p.tx; p.y = p.ty; p.r = p.tr; p.a = p.ta; }
-        if (raton && !quieto) {
-          dx = p.x + p.ox - raton.x; dy = p.y + p.oy - raton.y; q = dx * dx + dy * dy;
-          if (q < 4200) { q = Math.sqrt(q) || 1; f = (1 - q / 65) * 1.5; p.vx += dx / q * f; p.vy += dy / q * f; }
-        }
-        if (p.vx || p.vy || p.ox || p.oy) {
-          p.vx = (p.vx - p.ox * 0.06) * 0.84; p.vy = (p.vy - p.oy * 0.06) * 0.84; p.ox += p.vx; p.oy += p.vy;
-          if (Math.abs(p.ox) + Math.abs(p.oy) + Math.abs(p.vx) + Math.abs(p.vy) < 0.05) p.ox = p.oy = p.vx = p.vy = 0; else if (!raton || Math.abs(p.vx) + Math.abs(p.vy) > 0.03) vivo = true;
-        }
-        if (p.r < 0.15) continue;
-        llave = Math.round(p.a * 14);
-        (grupos[llave] || (grupos[llave] = [])).push(p);
-      }
-      // se dibuja por grupos de brillo: pocos cambios de color, barato en el celular
-      for (llave in grupos) {
-        k = llave / 14;
-        c.fillStyle = k > 0.93 ? '#EAF1FF' : 'rgba(' + Math.round(52 + 60 * k) + ',' + Math.round(112 + 56 * k) + ',255,' + Math.min(1, k * 1.05 + 0.04) + ')';
-        c.beginPath();
-        q = grupos[llave];
-        for (j = 0; j < q.length; j++) { p = q[j]; c.moveTo(p.x + p.ox + p.r, p.y + p.oy); c.arc(p.x + p.ox, p.y + p.oy, p.r, 0, 6.2832); }
-        c.fill();
-      }
-      rotulos = Math.max(0, Math.min(1, (t - inicio - 1100) / 500));
-      if (rotulos < 1) vivo = true;
-      nombres(c);
-      return vivo;
-    }
-    function nombres(c) {
-      var y = z.y + z.h - 6, j;
-      c.font = '500 13px "Instrument Sans",system-ui,sans-serif'; c.fillStyle = 'rgba(168,178,196,' + rotulos + ')';
-      if (vista === 'dias') [1, 10, 20, 30].forEach(function (d) { c.textAlign = d === 1 ? 'left' : d === 30 ? 'right' : 'center'; c.fillText(d === 1 ? 'Día 1' : d, z.x + (d - 1) / 29 * z.w, y); });
-      else if (vista === 'rubros') { c.textAlign = 'left'; var co = Math.floor(z.w / paso), an = Math.floor((co + Math.max(2, Math.round(co * 0.05))) / 5) * paso; for (j = 0; j < 5; j++) c.fillText(RUBROS[j][0], z.x + j * an + 1, y); }
-      else [8, 12, 16, 20].forEach(function (h) { c.textAlign = h === 8 ? 'left' : 'center'; c.fillText(h + ' h', z.x + (h - 8) / 14 * z.w, y); });
-      if (marcado >= 0 && vista === 'dias') { var x = z.x + marcado / 29 * z.w; c.strokeStyle = 'rgba(234,241,255,.55)'; c.lineWidth = 1; c.beginPath(); c.moveTo(x, z.y); c.lineTo(x, z.y + z.h - 26); c.stroke(); }
-    }
-    function bucle(t) {
-      if (!visible) { corriendo = false; return; }
-      if (cuadro(t)) requestAnimationFrame(bucle); else corriendo = false;
-    }
-    function arrancar() { if (!corriendo && visible) { corriendo = true; requestAnimationFrame(bucle); } }
-
-    botones.forEach(function (b) {
-      b.addEventListener('click', function () {
-        botones.forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
-        armar(b.dataset.vista, false);
-      });
+    [].forEach.call(document.querySelectorAll('[data-wa]'), function (a) { a.href = 'https://wa.me/5492622650502?text=' + encodeURIComponent(T[a.dataset.wa]); });
+    $('msj').textContent = T.tarea;
+  }
+  function horas() { return Math.max(1, Math.round($('min').value * $('dias').value * 52 / 12 / 60)); }
+  function medir() {
+    var h = horas(), j = Math.round(h / 8), c = $('cuad').children;
+    $('vm').textContent = $('min').value; $('vd').textContent = $('dias').value; $('hs').textContent = h;
+    $('hd').textContent = (h === 1 ? 'hora' : 'horas') + ' por mes' + (j < 1 ? '' : j === 1 ? ', más o menos una jornada de trabajo' : ', unas ' + j + ' jornadas de trabajo');
+    for (var i = 0; i < c.length; i++) c[i].className = i < h ? 'on' : '';
+  }
+  function lineas() { // une la carga con las tres salidas
+    var red = $('red'), o = red.getBoundingClientRect(), a = red.querySelector('.ent').getBoundingClientRect(), d = '';
+    [].forEach.call(red.querySelectorAll('.sal'), function (s) {
+      var b = s.getBoundingClientRect(), x1 = a.right - o.left, y1 = a.top + a.height / 2 - o.top, x2 = b.left - o.left, y2 = b.top + b.height / 2 - o.top, m = (x1 + x2) / 2;
+      var p = 'M' + x1 + ' ' + y1 + 'C' + m + ' ' + y1 + ' ' + m + ' ' + y2 + ' ' + x2 + ' ' + y2; d += '<path d="' + p + '"/><path class="p" d="' + p + '"/>';
     });
-    var caja = cv.parentNode;
-    var mover = function (e) { var r = cv.getBoundingClientRect(); raton = { x: e.clientX - r.left, y: e.clientY - r.top }; apuntar(); arrancar(); };
-    var soltar = function () { raton = null; marcado = -1; leer(-1); arrancar(); };
-    caja.addEventListener('pointermove', mover); caja.addEventListener('pointerleave', soltar);
-    caja.addEventListener('pointercancel', soltar);
-    caja.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') soltar(); });
+    red.querySelector('svg').innerHTML = d;
+  }
+  $('barras').innerHTML = DIA.map(function (x) { return '<div><i style="--h:0"></i>' + x + '</div>'; }).join('');
+  [].forEach.call(document.querySelectorAll('[data-r]'), function (b) { b.addEventListener('click', function () { eligio = true; elegir(b.dataset.r); }); });
+  $('prods').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) vender(+b.dataset.i); });
+  $('cargar').addEventListener('click', function () {
+    var red = $('red'); red.classList.remove('va'); void red.offsetWidth; red.classList.add('va');
+    setTimeout(function () { vender(1); red.classList.add('llega'); setTimeout(function () { red.classList.remove('llega'); }, 600); }, quieto ? 0 : 650);
+  });
+  $('cuad').innerHTML = new Array(65).join('<i></i>');
+  $('tareas').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; tarea = +b.dataset.k;
+    marcar(this, b); $('resp').innerHTML = '<b>' + TAREAS[tarea][1] + '</b>' + TAREAS[tarea][2]; mensajes();
+  });
+  ['min', 'dias'].forEach(function (i) { $(i).addEventListener('input', function () { midio = true; medir(); mensajes(); }); });
+  function marcar(g, b) { [].forEach.call(g.children, function (x) { x.setAttribute('aria-pressed', x === b); }); }
+  elegir('ferreteria'); lineas(); addEventListener('resize', lineas); if (document.fonts) document.fonts.ready.then(lineas);
 
-    medir(); armar('dias', true);
-    alVerse(cv, function (v) { visible = v; if (v) arrancar(); });
-    var ancho = innerWidth, espera;
-    addEventListener('resize', function () { // en el celular la barra del navegador cambia el alto: solo importa el ancho
-      if (innerWidth === ancho) return; ancho = innerWidth;
-      clearTimeout(espera); espera = setTimeout(function () { medir(); armar(vista, false); }, 150);
+  // Los dos lados del mostrador: una barra que se arrastra
+  var d = $('dos'), m = $('man'), v = 50, tira = false, toco = false;
+  function poner(x) { v = Math.max(4, Math.min(96, x)); d.style.setProperty('--p', v + '%'); m.setAttribute('aria-valuenow', Math.round(v)); }
+  function donde(e) { var r = d.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; }
+  d.addEventListener('pointerdown', function (e) {
+    var enBarra = e.target.closest('#bar'); if (e.pointerType !== 'mouse' && !enBarra && !e.target.closest('.tel')) return;
+    tira = toco = true; d.setPointerCapture(e.pointerId); if (!enBarra && e.pointerType === 'mouse') poner(donde(e));
+  });
+  d.addEventListener('pointermove', function (e) { if (tira) poner(donde(e)); });
+  ['pointerup', 'pointercancel'].forEach(function (n) { d.addEventListener(n, function () { tira = false; }); });
+  d.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  m.addEventListener('keydown', function (e) { var p = { ArrowLeft: -5, ArrowRight: 5 }[e.key]; if (p) { toco = true; e.preventDefault(); poner(v + p); } });
+  $('pest').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; var x = VISTAS[+b.dataset.v]; marcar(this, b);
+    $('ic').src = '/img/outfit-' + x[0] + '.webp'; $('tc').textContent = x[1]; $('pc').textContent = x[2];
+    $('id').src = '/img/outfit-' + x[3] + '.webp'; $('td').textContent = x[4]; $('pd').textContent = x[5];
+  });
+  if ('IntersectionObserver' in window) {
+    if (!quieto) new IntersectionObserver(function (es, o) { // se mueve sola una vez, para que se entienda
+      if (!es[0].isIntersecting) return; o.disconnect(); var t0 = performance.now();
+      (function paso(t) { if (toco) return; var k = (t - t0 - 300) / 2400; if (k >= 1) { poner(50); return; } if (k > 0) poner(50 + Math.sin(k * Math.PI * 2) * 20 * (1 - k * .3)); requestAnimationFrame(paso); })(t0);
+    }, { threshold: .5 }).observe(d);
+    var tapa = {}, ver = new IntersectionObserver(function (es) { // el botón flotante se esconde donde ya hay otro
+      es.forEach(function (e) { tapa[e.target.className] = e.isIntersecting; });
+      $('flota').classList.toggle('si', !Object.keys(tapa).some(function (k) { return tapa[k]; }));
     });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { medir(); armar(vista, true); });
+    ['.hero', '.una', '.sacar', '.tienda', '.fin'].forEach(function (s) { ver.observe(document.querySelector(s)); });
   }
-
-  /* ---------- Las tres situaciones: dibujos de puntos que se arman ---------- */
-  var DIBUJOS = {
-    tablero: ['...........', '.........##', '.........##', '......##.##', '......##.##', '...##.##.##', '...##.##.##', '##.##.##.##', '##.##.##.##', '##.##.##.##', '...........'],
-    celular: ['..#######..', '..#.....#..', '..#.###.#..', '..#.....#..', '..#.###.#..', '..#.....#..', '..#.###.#..', '..#.....#..', '..#.....#..', '..#..#..#..', '..#######..'],
-    tienda: ['...........', '.#########.', '.#########.', '###########', '#.##.#.##.#', '...........', '.#.......#.', '.#.###...#.', '.#.#.#...#.', '.#.#.#...#.', '.#########.']
-  };
-  function dibujo(cv) {
-    var L = preparar(cv), filas = DIBUJOS[cv.dataset.dibujo], s = L.w / 11, P = [], t0 = 0, activo = false;
-    filas.forEach(function (f, y) {
-      for (var x = 0; x < 11; x++) P.push({ x: (x + 0.5) * s, y: (y + 0.5) * s, on: f[x] === '#', rx: azar() * L.w, ry: azar() * L.h, d: azar() * 450 });
-    });
-    function pintar(t) {
-      var c = L.c, vivo = false; c.clearRect(0, 0, L.w, L.h);
-      P.forEach(function (p) {
-        var k = quieto ? 1 : Math.max(0, Math.min(1, (t - t0 - p.d) / 900)), q = suave(k); if (k < 1) vivo = true;
-        c.fillStyle = p.on ? '#2563EB' : 'rgba(22,24,29,' + (0.3 - 0.17 * q) + ')';
-        c.beginPath(); c.arc(p.rx + (p.x - p.rx) * q, p.ry + (p.y - p.ry) * q, p.on ? 1 + q * s * 0.25 : 1.1, 0, 6.2832); c.fill();
-      });
-      if (vivo) requestAnimationFrame(pintar); else activo = false;
-    }
-    function ir() { if (activo) return; activo = true; t0 = performance.now(); requestAnimationFrame(pintar); }
-    var visto = false;
-    alVerse(cv, function (v) { if (v && !visto) { visto = true; ir(); } });
-    cv.closest('.fila').addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && visto && !quieto) ir(); });
-  }
-
-  /* ---------- Cierre: la señal en calma ---------- */
-  function onda() {
-    var cv = document.getElementById('onda'); if (!cv) return;
-    var L = preparar(cv), visible = false, corriendo = false, ultimo = 0;
-    function pintar(t) {
-      if (!visible) { corriendo = false; return; }
-      if (t - ultimo > 32 || quieto) { // 30 cuadros por segundo alcanzan
-        ultimo = t; var c = L.c, s = L.w < 600 ? 13 : 17, x, y, v, T = t / 1700; c.clearRect(0, 0, L.w, L.h);
-        for (y = 0; y * s < L.h; y++) for (x = 0; x * s < L.w; x++) {
-          v = (Math.sin(x * 0.16 + T + y * 0.22) + Math.sin(x * 0.07 - T * 0.7 + y * 0.35)) / 4 + 0.5;
-          v = v * v * (0.25 + 0.75 * y * s / L.h);
-          c.fillStyle = 'rgba(96,155,255,' + (0.08 + v * 0.95) + ')';
-          c.beginPath(); c.arc((x + 0.5) * s, (y + 0.5) * s, 0.8 + v * 2.6, 0, 6.2832); c.fill();
-        }
-      }
-      if (quieto) corriendo = false; else requestAnimationFrame(pintar);
-    }
-    alVerse(cv, function (v) { visible = v; if (v && !corriendo) { corriendo = true; requestAnimationFrame(pintar); } });
-    var ancho = innerWidth;
-    addEventListener('resize', function () { if (innerWidth !== ancho) { ancho = innerWidth; L = preparar(cv); if (quieto && visible) requestAnimationFrame(pintar); } });
-  }
-
-  /* ---------- Lo que acompaña al desplazamiento ---------- */
-  function desplazamiento() {
-    var frase = document.querySelector('.frase'), pasos = document.querySelector('.pasos'), palabras = [];
-    if (frase && !quieto) {
-      var txt = frase.textContent.trim().split(/\s+/); frase.setAttribute('aria-label', txt.join(' ')); frase.textContent = '';
-      txt.forEach(function (w) { var s = document.createElement('span'); s.setAttribute('aria-hidden', 'true'); s.textContent = w; frase.appendChild(s); frase.appendChild(document.createTextNode(' ')); palabras.push(s); });
-    }
-    var pedido = false;
-    var avance = function (el, a, b) { var r = el.getBoundingClientRect(), h = innerHeight; return Math.max(0, Math.min(1, (h * a - r.top) / (h * (a - b) + r.height))); };
-    function ver() {
-      pedido = false;
-      if (palabras.length) { var u = avance(frase, 0.86, 0.5) * (palabras.length + 3); palabras.forEach(function (s, j) { s.style.opacity = Math.max(0.16, Math.min(1, (u - j) / 3)); }); }
-      if (pasos) { var v = quieto ? 1 : avance(pasos, 0.82, 0.5); pasos.style.setProperty('--avance', v); [].forEach.call(pasos.children, function (li, j) { li.classList.toggle('listo', v >= j / 4 + 0.04); }); }
-    }
-    addEventListener('scroll', function () { if (!pedido) { pedido = true; requestAnimationFrame(ver); } }, { passive: true });
-    addEventListener('resize', ver); ver();
-
-    // Caso real: la pantalla del celular acompaña al texto que se está leyendo
-    var bloques = [].slice.call(document.querySelectorAll('[data-pantalla]')), pant = [].slice.call(document.querySelectorAll('.fijo img'));
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return; var n = bloques.indexOf(e.target);
-        pant.forEach(function (im, j) { im.classList.toggle('activa', j === n); im.classList.toggle('pasada', j < n); });
-        bloques.forEach(function (b, j) { b.classList.toggle('activo', j === n); });
-      });
-    }, { rootMargin: '-48% 0px -48% 0px' });
-    bloques.forEach(function (b) { io.observe(b); });
-  }
-
-  /* ---------- Contacto: el mensaje se arma tocando ---------- */
-  function armador() {
-    var sale = document.getElementById('mensaje'), enviar = document.getElementById('enviar'), rubro = document.getElementById('rubro');
-    if (!sale || !enviar) return;
-    var elegidos = function (g) { return [].map.call(document.querySelectorAll('[data-grupo=' + g + '] [aria-pressed=true]'), function (b) { return b.dataset.t; }); };
-    var lista = function (a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1]; };
-    function escribir() {
-      var que = elegidos('que'), con = elegidos('con'), r = rubro.value.trim().replace(/[.\s]+$/, ''), t = 'Hola Ignacio, vi tu web.';
-      if (r) t += ' Tengo ' + r.charAt(0).toLowerCase() + r.slice(1) + '.';
-      if (que.length) t += ' Quiero dejar de llevar a mano ' + lista(que) + '.';
-      if (con.length) t += que.length ? ' Hoy lo hago ' + lista(con) + '.' : ' Hoy manejo todo ' + lista(con) + '.';
-      if (!que.length && !con.length) t = r ? t + ' Quiero contarte mi caso.' : 'Hola Ignacio, vi tu web y quiero contarte sobre mi negocio.';
-      else t += ' ¿Cómo lo podríamos resolver?';
-      sale.textContent = t; enviar.href = 'https://wa.me/5492622650502?text=' + encodeURIComponent(t);
-    }
-    [].forEach.call(document.querySelectorAll('.opciones button'), function (b) {
-      b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); escribir(); });
-    });
-    rubro.addEventListener('input', escribir); escribir();
-  }
-
-  // Botón de WhatsApp a mano: aparece al pasar la portada y se va cuando ya se ve el contacto
-  function flotante() {
-    var b = document.querySelector('.flota'), arriba = document.querySelector('.portada .boton.azul'), fin = document.getElementById('contacto'), a = true, f = false, c = false;
-    if (!b) return;
-    var ver = function () { b.classList.toggle('a-mano', !a && !f && !c); };
-    new IntersectionObserver(function (e) { a = e[e.length - 1].isIntersecting; ver(); }).observe(arriba);
-    new IntersectionObserver(function (e) { f = e[e.length - 1].isIntersecting; ver(); }, { threshold: 0.02 }).observe(fin);
-    // en PC se aparta mientras está el celular del caso real, para no taparlo
-    var caso = document.querySelector('.fijo');
-    if (caso) new IntersectionObserver(function (e) { c = e[e.length - 1].isIntersecting; ver(); }).observe(caso);
-  }
-
-  armador(); flotante();
-  portada(); [].forEach.call(document.querySelectorAll('canvas[data-dibujo]'), dibujo); onda(); desplazamiento();
+  medir();
 })();
