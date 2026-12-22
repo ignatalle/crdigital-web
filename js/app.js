@@ -264,5 +264,36 @@
     bloques.forEach(function (b) { io.observe(b); });
   }
 
+  /* ---------- Contacto: el mensaje se arma tocando ---------- */
+  function armador() {
+    var sale = document.getElementById('mensaje'), enviar = document.getElementById('enviar'), rubro = document.getElementById('rubro');
+    if (!sale || !enviar) return;
+    var elegidos = function (g) { return [].map.call(document.querySelectorAll('[data-grupo=' + g + '] [aria-pressed=true]'), function (b) { return b.dataset.t; }); };
+    var lista = function (a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1]; };
+    function escribir() {
+      var que = elegidos('que'), con = elegidos('con'), r = rubro.value.trim().replace(/[.\s]+$/, ''), t = 'Hola Ignacio, vi tu web.';
+      if (r) t += ' Tengo ' + r.charAt(0).toLowerCase() + r.slice(1) + '.';
+      if (que.length) t += ' Quiero dejar de llevar a mano ' + lista(que) + '.';
+      if (con.length) t += que.length ? ' Hoy lo hago ' + lista(con) + '.' : ' Hoy manejo todo ' + lista(con) + '.';
+      if (!que.length && !con.length) t = r ? t + ' Quiero contarte mi caso.' : 'Hola Ignacio, vi tu web y quiero contarte sobre mi negocio.';
+      else t += ' ¿Cómo lo podríamos resolver?';
+      sale.textContent = t; enviar.href = 'https://wa.me/5492622650502?text=' + encodeURIComponent(t);
+    }
+    [].forEach.call(document.querySelectorAll('.opciones button'), function (b) {
+      b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); escribir(); });
+    });
+    rubro.addEventListener('input', escribir); escribir();
+  }
+
+  // Botón de WhatsApp a mano: aparece al pasar la portada y se va cuando ya se ve el contacto
+  function flotante() {
+    var b = document.querySelector('.flota'), arriba = document.querySelector('.portada .boton.azul'), fin = document.getElementById('contacto'), a = true, f = false;
+    if (!b) return;
+    var ver = function () { b.classList.toggle('a-mano', !a && !f); };
+    new IntersectionObserver(function (e) { a = e[e.length - 1].isIntersecting; ver(); }).observe(arriba);
+    new IntersectionObserver(function (e) { f = e[e.length - 1].isIntersecting; ver(); }, { threshold: 0.02 }).observe(fin);
+  }
+
+  armador(); flotante();
   portada(); [].forEach.call(document.querySelectorAll('canvas[data-dibujo]'), dibujo); onda(); desplazamiento();
 })();

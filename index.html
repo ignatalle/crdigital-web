@@ -112,17 +112,46 @@ html:not(.js) .bloque{opacity:1}
 
 /* Contacto */
 .contacto{position:relative;overflow:hidden;padding:136px 0 26px}
-#onda{position:absolute;left:0;bottom:0;width:100%;height:62%;-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%)}
+#onda{position:absolute;left:0;bottom:0;width:100%;height:240px;-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%)}
 .contacto .ancho{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:24px}
 .contacto h2{font-size:clamp(40px,6vw,84px);max-width:11em}
 .contacto p{font-size:18px}
-.acciones{display:flex;flex-wrap:wrap;gap:12px;padding-top:8px}
-.contacto .linea{background:var(--noche)}
-.pie{align-self:stretch;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;margin-top:190px;font-size:14px;color:#C3CBDA}
+.pie{align-self:stretch;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;margin-top:150px;font-size:14px;color:#C3CBDA}
 .pie span{background:var(--noche);padding:4px 10px;border-radius:14px;margin-left:-10px}
 
 @media (min-width:901px){h1{font-size:clamp(44px,min(5.4vw,9.2vh),86px)}.ancho{max-width:1280px}}
 @media (min-width:901px) and (max-height:710px){.recorrido{grid-template-columns:minmax(0,1fr) 320px}.fijo{top:max(12px,calc(50vh - 281px))}.fijo .marco{height:561px}}
+/* Conversión */
+.cara{display:flex;align-items:center;gap:12px;align-self:stretch;font-size:15.5px}
+.cara img{border-radius:50%;object-fit:cover}
+.cara .ver{margin-left:auto}
+.ver{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:550;text-underline-offset:5px;text-decoration-thickness:1px;white-space:nowrap}
+.dudas{padding:128px 0;border-top:1px solid var(--linea)}
+.dudas .ancho{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px 72px;align-items:start}
+.lista{border-top:1px solid var(--linea)}
+details{border-bottom:1px solid var(--linea)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:68px;padding:14px 0;font-size:20px;font-weight:500;letter-spacing:-.018em;line-height:1.3}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:15px;height:15px;background:linear-gradient(var(--azul),var(--azul)) 50% 50%/15px 1.5px no-repeat,linear-gradient(var(--azul),var(--azul)) 50% 50%/1.5px 15px no-repeat;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--gris);padding:0 40px 24px 0;max-width:38em}
+.armador{align-self:stretch;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px 72px;margin-top:24px}
+fieldset{border:0;margin:0 0 30px;padding:0;min-width:0}
+legend,.opciones label{display:block;padding:0;margin-bottom:12px;font-size:17px;color:#fff}
+.opciones label span{color:var(--gris-noche)}
+.opciones button{min-height:46px;padding:0 18px;margin:0 8px 8px 0;border:1px solid rgba(255,255,255,.26);border-radius:23px;background:var(--noche);color:#fff;font:500 16px "Instrument Sans",system-ui,sans-serif;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.opciones button[aria-pressed=true]{background:#EAF1FF;border-color:#EAF1FF;color:#143A9C}
+.opciones input{width:100%;max-width:420px;height:52px;padding:0 18px;border:1px solid rgba(255,255,255,.26);border-radius:14px;background:var(--noche);color:#fff;font:400 17px "Instrument Sans",system-ui,sans-serif}
+.opciones input::placeholder{color:#8C96A8}
+.mensaje{display:flex;flex-direction:column;gap:14px;align-self:start}
+.contacto .rot{font-size:17px;color:#fff}
+.contacto .globo{background:#1B2230;color:#fff;border-radius:18px 18px 18px 4px;padding:18px 20px;font-size:18px;min-height:118px;overflow-wrap:anywhere}
+.contacto .chica{font-size:14.5px}
+.chica a{color:#fff;display:inline-block;padding:4px 0}
+html.js .solo-sin-js,html:not(.js) .opciones,html:not(.js) .rot,html:not(.js) .globo{display:none}
+.flota{position:fixed;z-index:5;right:24px;bottom:calc(20px + env(safe-area-inset-bottom));box-shadow:0 10px 28px -8px rgba(10,20,50,.55);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .3s,transform .3s,visibility .3s,background .25s}
+.flota.a-mano{opacity:1;visibility:visible;transform:none}
+
 @media (max-width:900px){
  .intro,.titulo{grid-template-columns:minmax(0,1fr)}
  .recorrido{display:block;padding-top:0}
@@ -144,7 +173,14 @@ html:not(.js) .bloque{opacity:1}
  .pasos::after{transform:scaleY(var(--avance))}
  .pasos li::before{left:-34px;top:8px}
 }
+@media (max-width:900px){.dudas .ancho,.armador{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){
+ .dudas{padding:88px 0}
+ .flota{left:20px;right:20px;bottom:calc(14px + env(safe-area-inset-bottom))}
+ .mensaje .boton{width:100%}
+ .tablero{padding-top:18px}
+ summary{font-size:18.5px}
+ details p{padding-right:0}
  .caso,.situaciones,.trabajo{padding:88px 0}
  .intro{gap:20px;padding-top:14px}
  .lado{gap:20px;align-items:stretch}
@@ -153,9 +189,8 @@ html:not(.js) .bloque{opacity:1}
  .lectura{order:2}
  #grafico{height:200px}
  .probar{flex-direction:column;align-items:stretch;gap:12px;text-align:center;padding-top:32px}
- .acciones{align-self:stretch;flex-direction:column}
  .contacto{padding-top:96px}
- .pie{margin-top:150px}
+ .pie{margin-top:130px}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
@@ -174,6 +209,11 @@ html:not(.js) .bloque{opacity:1}
 <div class="lado">
 <p>Si hoy usás cuaderno, Excel, WhatsApp o un sistema que no te muestra lo que necesitás, empezamos desde ahí.</p>
 <a class="boton azul" href="https://wa.me/5492622650502?text=Hola%20Ignacio%2C%20vi%20tu%20web%20y%20quiero%20contarte%20sobre%20mi%20negocio">Contame tu caso por WhatsApp</a>
+<div class="cara">
+<img src="/img/ignacio-casado.jpg" alt="" width="40" height="40">
+<p>Te respondo yo, Ignacio</p>
+<a class="ver" href="/demo/">Probá la demo</a>
+</div>
 </div>
 </div>
 <div class="ancho tablero">
@@ -200,7 +240,7 @@ html:not(.js) .bloque{opacity:1}
 </div>
 <div class="recorrido">
 <div class="bloques">
-<div class="bloque activo" data-pantalla><h3>Antes, una planilla cada noche</h3><p>El dueño armaba el control de ventas a mano en Excel, todas las noches. Ahora sube el archivo de su sistema y listo.</p><div class="marco chico"><img src="/img/demo-tablero.webp" width="780" height="1400" loading="lazy" alt="Resumen del mes en la demo: litros vendidos, promedio diario y comparación con el mes y el año anterior"></div></div>
+<div class="bloque activo" data-pantalla><h3>Antes, una planilla cada noche</h3><p>El dueño armaba el control de ventas a mano en Excel, todas las noches. Ahora sube el archivo de su sistema y listo. La usan todos los días.</p><div class="marco chico"><img src="/img/demo-tablero.webp" width="780" height="1400" loading="lazy" alt="Resumen del mes en la demo: litros vendidos, promedio diario y comparación con el mes y el año anterior"></div></div>
 <div class="bloque" data-pantalla><h3>Él y sus socios ven lo mismo</h3><p>Ventas, comparativos y proyección desde el celular, verificado contra sus propios registros. Cada uno entra con su usuario.</p><div class="marco chico"><img src="/img/demo-ventas.webp" width="780" height="1400" loading="lazy" alt="Gráficos de la demo: ventas por día y proyección por producto"></div></div>
 <div class="bloque" data-pantalla><h3>La app avisa antes</h3><p>Cuánto queda en cada tanque, para cuántos días alcanza y qué número no cierra. Con respaldo de los datos todos los días.</p><div class="marco chico"><img src="/img/demo-stock.webp" width="780" height="1400" loading="lazy" alt="Stock de la demo: cuánto queda en cada tanque y para cuántos días alcanza"></div></div>
 </div>
@@ -256,6 +296,20 @@ html:not(.js) .bloque{opacity:1}
 </ol>
 </div>
 </section>
+
+<!-- ANTES DE ESCRIBIRME -->
+<section class="dudas">
+<div class="ancho">
+<h2>Antes de escribirme</h2>
+<div class="lista">
+<details open><summary>¿Cuánto sale y cuánto tarda?</summary><p>Depende de lo que necesites. Después de la primera charla te paso una propuesta por escrito, con el plazo y el precio cerrados. Es un pago por armar la app y un abono mensual que cubre el alojamiento, el respaldo y el soporte. Hasta que la aceptes no hay ningún compromiso.</p></details>
+<details><summary>¿Tengo que cambiar el sistema que ya uso?</summary><p>No hace falta. Si tu sistema exporta un Excel u otro archivo, la app puede trabajar con eso. Lo miramos juntos antes de empezar.</p></details>
+<details><summary>¿Y si hoy llevo todo en papel?</summary><p>Empezamos por lo que más tiempo te saca, por ejemplo la caja o los pedidos, y el resto se suma después si te sirve.</p></details>
+<details><summary>¿De quién son mis datos?</summary><p>Tuyos. No los vendo ni los comparto. Si un día dejás el servicio, te los entrego en Excel.</p></details>
+<details><summary>¿Quién me atiende si algo falla?</summary><p>Yo, por WhatsApp. Respondo dentro de las 48 h hábiles, y si algo no te deja trabajar, va primero.</p></details>
+</div>
+</div>
+</section>
 </main>
 
 <!-- CONTACTO -->
@@ -263,14 +317,31 @@ html:not(.js) .bloque{opacity:1}
 <canvas id="onda" aria-hidden="true"></canvas>
 <div class="ancho">
 <h2>¿Qué te gustaría dejar de hacer a mano?</h2>
-<p>Contame tu caso en un mensaje. Te respondo yo, dentro de las 48 h hábiles.</p>
-<div class="acciones">
-<a class="boton azul" href="https://wa.me/5492622650502?text=Hola%20Ignacio%2C%20vi%20tu%20web%20y%20quiero%20contarte%20sobre%20mi%20negocio">Escribime por WhatsApp</a>
-<a class="boton linea" href="mailto:hola@crdigitalar.com">hola@crdigitalar.com</a>
+<p class="solo-sin-js">Contame tu caso en un mensaje. Te respondo yo, dentro de las 48 h hábiles.</p>
+<div class="armador">
+<div class="opciones">
+<fieldset data-grupo="que"><legend>Tocá lo que quieras sacarte de encima</legend>
+<button type="button" aria-pressed="false" data-t="las ventas">Las ventas</button><button type="button" aria-pressed="false" data-t="la caja">La caja</button><button type="button" aria-pressed="false" data-t="el stock">El stock</button><button type="button" aria-pressed="false" data-t="los pedidos">Los pedidos</button><button type="button" aria-pressed="false" data-t="los clientes">Los clientes</button><button type="button" aria-pressed="false" data-t="los turnos">Los turnos</button>
+</fieldset>
+<fieldset data-grupo="con"><legend>¿Con qué lo llevás hoy?</legend>
+<button type="button" aria-pressed="false" data-t="en un cuaderno">Cuaderno</button><button type="button" aria-pressed="false" data-t="en Excel">Excel</button><button type="button" aria-pressed="false" data-t="por WhatsApp">WhatsApp</button><button type="button" aria-pressed="false" data-t="con un sistema que no me alcanza">Un sistema</button>
+</fieldset>
+<label for="rubro">¿Qué negocio tenés? <span>(opcional)</span></label>
+<input id="rubro" type="text" maxlength="60" autocomplete="off" placeholder="Por ejemplo: una ferretería">
+</div>
+<div class="mensaje">
+<p class="rot">Tu mensaje</p>
+<p id="mensaje" class="globo">Hola Ignacio, vi tu web y quiero contarte sobre mi negocio.</p>
+<a id="enviar" class="boton azul" href="https://wa.me/5492622650502?text=Hola%20Ignacio%2C%20vi%20tu%20web%20y%20quiero%20contarte%20sobre%20mi%20negocio.">Enviar por WhatsApp</a>
+<p class="chica">Se abre WhatsApp con el mensaje escrito. Lo podés cambiar antes de mandarlo. Te respondo yo, dentro de las 48 h hábiles.</p>
+<p class="chica">También por mail: <a href="mailto:hola@crdigitalar.com">hola@crdigitalar.com</a></p>
+</div>
 </div>
 <div class="pie"><span>CR Digital, de Ignacio Casado. Trabajo a distancia con negocios de toda Argentina.</span><span>© 2026</span></div>
 </div>
 </section>
+
+<a class="boton azul flota" href="https://wa.me/5492622650502?text=Hola%20Ignacio%2C%20estoy%20mirando%20tu%20web%20y%20te%20quiero%20hacer%20una%20consulta">Escribime por WhatsApp</a>
 
 </body>
 </html>

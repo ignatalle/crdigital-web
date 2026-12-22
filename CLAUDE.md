@@ -17,8 +17,9 @@ Leer en el Project **CR-DIGITAL** de claude.ai: `bitacora.md` (el hilo), `organi
 - Identidad: estudio de software a medida, toda Argentina, 100 % remoto. Voz en primera persona (Igna, fundador con cara y nombre), sin fingir equipo, sin precios, sin mencionar el Ejército (sí la carrera universitaria).
 - Diseño "de ruido a tablero" (21/12): noche `#101216`, tinta `#16181D`, papel `#F9F9F7`, azul `#2563EB`. Una sola letra, Instrument Sans (en `fonts/`, sin Google Fonts). Celular primero (390 px). El motivo único son los **puntos**: gráfico de la portada, dibujos de las 3 situaciones, onda del cierre.
 - Efectos en `js/app.js` (sin librerías): puntos que se ordenan y cambian de gráfico, celular fijo que cambia de pantalla con el texto (PC), frase que se ilumina, línea de pasos. Reglas: nada se dibuja fuera de pantalla ni en reposo; respeta "reducir movimiento"; sin JS se lee todo. Página completa ≈ 200 KB.
+- **Conversión (22/12):** el objetivo es un mensaje de WhatsApp. Portada con WhatsApp + cara + demo; botón flotante (se esconde en portada y contacto); preguntas frecuentes con `<details>`; contacto = armador que escribe el mensaje según lo que tocan. Cada botón manda un texto distinto: así se sabe de dónde vino, sin cookies ni medición. No inventar testimonios, cifras ni urgencia.
 - Capturas `img/demo-*.webp`: salen de la demo (diseño Ejecutivo), datos inventados.
 - No volver a: palabra en cursiva o de otro color en los títulos, etiquetas en mayúscula sobre los títulos, íconos en cuadraditos, tarjetas iguales, flechas en los botones, celular con resplandor; tampoco el cuaderno ni letra manuscrita.
-- 5 bloques: qué hago + WhatsApp + fundador · caso real (estaciones, anónimo, "Datos de ejemplo") · 3 situaciones · cómo trabajo · contacto.
+- 6 bloques: qué hago + WhatsApp + fundador · caso real (estaciones, anónimo, "Datos de ejemplo") · 3 situaciones · cómo trabajo · preguntas · contacto (armador).
 - Casos de clientes siempre anónimos (sin nombre, lugar ni cifras reales).
 - Living Studio (IA conversacional) en pausa; prototipo en Claude Design (ver `plan-web.md` del Project).
