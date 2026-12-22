@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FFEFF4">
+<title>7. Los dos lados del mostrador | CR Digital</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(/fonts/archivo.woff2) format("woff2");font-weight:200 800;font-display:swap}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol,ul,figure{margin:0;padding:0}ol,ul{list-style:none}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2{text-wrap:balance}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+
+body{--p:50%;background:#1C0F19;color:#fff;font-size:18px;line-height:1.5}
+.w{max-width:1200px;margin:0 auto;padding:0 22px}
+.dos{position:relative;height:100svh;min-height:660px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.lado{position:absolute;inset:0}
+.cl{background:#FFEFF4;color:#3A1027}.du{background:#1C0F19;color:#fff;clip-path:inset(0 0 0 var(--p))}
+.lado .tit{position:absolute;top:clamp(84px,12vh,130px);font-size:clamp(38px,min(5vw,9.5vh),84px);line-height:.98;letter-spacing:-.05em;font-weight:700;width:calc(50vw - max(22px,50vw - 578px) - min(21.5svh,190px) - 24px)}
+.cl .tit{left:max(22px,calc(50vw - 578px))}.du .tit{right:max(22px,calc(50vw - 578px));text-align:right}
+.lado .sub{position:absolute;bottom:clamp(110px,17vh,150px);width:min(30vw,17em);font-size:19px}
+.cl .sub{left:max(22px,calc(50vw - 578px))}.du .sub{right:max(22px,calc(50vw - 578px));text-align:right}
+.tel{position:absolute;left:50%;top:50%;height:min(76svh,680px);aspect-ratio:780/1400;transform:translate(-50%,-46%);border-radius:36px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}.tel img{width:100%;height:100%;display:block}
+.bar{position:absolute;inset:0 auto 0 var(--p);width:3px;margin-left:-1.500px;background:#fff;z-index:4;box-shadow:0 0 0 1px rgba(58,16,39,.25)}
+.bar button{position:absolute;left:50%;top:62%;width:64px;height:64px;margin:-32px;border-radius:50%;border:0;background:#fff;color:#3A1027;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:ew-resize;touch-action:none}.bar svg{width:30px;fill:none;stroke:currentColor;stroke-width:2.400;stroke-linecap:round;stroke-linejoin:round}
+.top{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px max(22px,calc(50vw - 578px))}
+.marca{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;min-height:44px;color:#3A1027;background:rgba(255,255,255,.85);border-radius:14px;padding:0 14px 0 6px}.marca svg{width:34px;height:34px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:14px;background:#F08DB0;color:#2A0A1B;font-weight:700;text-decoration:none}
+.b.s{min-height:44px;padding:0 18px;font-size:16px}
+.cta{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:5;white-space:nowrap}
+.pre{text-align:center;padding:112px 0 40px}
+h2{font-size:clamp(36px,5vw,72px);line-height:1.02;letter-spacing:-.045em;font-weight:700;text-wrap:balance}
+.pre p{max-width:34em;margin:22px auto 0;color:#D8C5D0;font-size:20px}
+.par{display:grid;grid-template-columns:1fr 1fr;border-radius:32px;overflow:hidden;margin-bottom:20px}
+.par>div{padding:52px 44px 0;display:grid;gap:12px;align-content:start;min-height:600px}
+.par>div:first-child{background:#FFEFF4;color:#3A1027}.par>div:last-child{background:#331A2C}
+.par small{font-size:16px;opacity:.8}.par h3{font-size:clamp(24px,2.600vw,36px);letter-spacing:-.035em;line-height:1.1;max-width:12em}
+.par .c{height:400px;overflow:hidden;border-radius:26px 26px 0 0;margin-top:22px;width:min(320px,100%);justify-self:center}.par img{width:100%;height:auto;display:block}
+.sec{padding:104px 0}.cla{background:#FFEFF4;color:#3A1027}
+.est{display:grid;grid-template-columns:minmax(0,1fr) 250px 250px;gap:28px;align-items:center}.est .t{display:grid;gap:22px;justify-items:start}.est img{width:100%;height:auto;border-radius:26px;display:block}.est img:last-child{transform:translateY(44px)}
+.pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:48px}.pasos h3{font-size:20px;letter-spacing:-.02em}.pasos p{color:#D8C5D0;font-size:17px}
+.dud{max-width:820px;margin-top:80px}.dud summary{padding:18px 0;font-weight:650;font-size:20px;border-top:1px solid rgba(255,255,255,.22);min-height:62px}.dud details p{color:#D8C5D0;padding-bottom:22px}
+.fin .w{display:grid;gap:26px;justify-items:start}.fin h2{font-size:clamp(42px,7vw,100px);max-width:10em}.fin .b{background:#3A1027;color:#fff}
+@media (max-width:760px){
+ .lado .tit{font-size:32px;top:78px;width:calc(50vw - 28px)}.lado .sub{display:none}.tel{height:min(62svh,560px);transform:translate(-50%,-38%);border-radius:28px}
+ .cta{width:calc(100% - 44px);bottom:18px}.par{grid-template-columns:1fr;border-radius:24px}.par>div{padding:32px 22px 0;min-height:0}.par .c{height:330px}
+ .est{grid-template-columns:1fr 1fr}.est .t{grid-column:1/-1}.est img:last-child{transform:none}.pasos{grid-template-columns:1fr}.sec{padding:80px 0}.pre{padding:80px 0 32px}.fin .b{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<script src="/p7/app.js" defer></script>
+</head>
+<body>
+
+<main>
+<section class="dos" id="dos">
+<div class="lado cl"><h1 class="tit">Tu cliente compra fácil</h1><p class="sub">Mira, elige y pide desde el celular. Sabe qué compró y cuánto le falta pagar.</p><div class="tel"><img src="/img/outfit-tienda.webp" width="780" height="1400" alt="Lo que ve la clienta: la tienda"></div></div>
+<div class="lado du"><p class="tit">Y vos ves todo</p><p class="sub">Ventas, ganancia, pedidos y caja, sin armar nada a la noche.</p><div class="tel"><img src="/img/outfit-admin.webp" width="780" height="1400" alt="Lo que ve la dueña: ventas y ganancia"></div></div>
+<div class="bar" id="bar"><button type="button" id="man" role="slider" aria-label="Mover entre lo que ve el cliente y lo que ves vos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></button></div>
+<div class="top"><a class="marca" href="/p7/"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="12" fill="#F9F9F7"></rect><text x="24" y="29.5" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-weight="700" font-size="19" letter-spacing="-0.5" fill="#16181D">CR</text><rect x="14" y="34" width="20" height="3.5" rx="1.75" fill="#2563EB"></rect></svg>CR Digital</a><a class="b s" href="https://wa.me/5492622650502?text=Hola%20Ignacio%2C%20vi%20tu%20web%20y%20quiero%20consultarte">Escribime</a></div>
+<a class="b cta" href="https://wa.me/5492622650502?text=Hola%20Ignacio%2C%20vi%20tu%20web%20y%20quiero%20contarte%20sobre%20mi%20negocio">Quiero una para mi negocio</a>
+</section>
+<section class="w"><div class="pre"><h2>Hago apps a medida que trabajan de los dos lados del mostrador</h2><p>Esta es Outfit Shop, una tienda de ropa. Lo mismo se puede hacer para lo que vendas vos. Las pantallas son de ejemplo.</p></div>
+<div class="par"><div><small>Tu clienta</small><h3>Entra con su cuenta y ve sus pedidos</h3><div class="c"><img src="/img/outfit-clienta.webp" width="780" height="1400" loading="lazy" alt="Entra con su cuenta y ve sus pedidos"></div></div><div><small>Vos</small><h3>Abrís su ficha y sabés cuánto debe</h3><div class="c"><img src="/img/outfit-ficha.webp" width="780" height="1400" loading="lazy" alt="Abrís su ficha y sabés cuánto debe"></div></div></div>
+<div class="par"><div><small>Tu clienta</small><h3>Elige la prenda y toca “Lo&nbsp;quiero”</h3><div class="c"><img src="/img/outfit-tienda.webp" width="780" height="1400" loading="lazy" alt="Elige la prenda y toca “Lo&nbsp;quiero”"></div></div><div><small>Vos</small><h3>Cada cobro queda anotado en tu caja</h3><div class="c"><img src="/img/outfit-caja.webp" width="780" height="1400" loading="lazy" alt="Cada cobro queda anotado en tu caja"></div></div></div></section>
+<section class="sec cla" style="margin-top:84px"><div class="w est"><div class="t"><h2>También en estaciones de servicio</h2><p>El dueño armaba el control de ventas en Excel, todas las noches. Ahora sube un archivo y lo ve con sus socios. La usan todos los días.</p><a class="b" href="/demo/" style="background:#3A1027;color:#fff">Probá la demo</a></div><img src="/img/demo-tablero.webp" width="780" height="1400" loading="lazy" alt="Resumen del mes"><img src="/img/demo-stock.webp" width="780" height="1400" loading="lazy" alt="Stock de tanques"></div></section>
+<section class="sec"><div class="w"><h2>Primero te digo si lo necesitás</h2><ol class="pasos"><li><h3>Una charla</h3><p>Me contás cómo trabajás y qué te frena.</p></li><li><h3>Propuesta por escrito</h3><p>Qué se hace, plazo y precio. Cerrada.</p></li><li><h3>La probás con tus datos</h3><p>Verificamos que los números coincidan.</p></li><li><h3>Te acompaño</h3><p>Soporte, respaldo y los ajustes que acordemos.</p></li></ol><div class="dud"><details open><summary>¿Cuánto sale y cuánto tarda?</summary><p>Depende de lo que necesites. Después de la primera charla te paso una propuesta por escrito, con el plazo y el precio cerrados. Es un pago por armar la app y un abono mensual que cubre el alojamiento, el respaldo y el soporte. Hasta que la aceptes no hay ningún compromiso.</p></details><details><summary>¿Tengo que cambiar el sistema que ya uso?</summary><p>No hace falta. Si tu sistema exporta un Excel u otro archivo, la app puede trabajar con eso. Lo miramos juntos antes de empezar.</p></details><details><summary>¿Y si hoy llevo todo en papel?</summary><p>Empezamos por lo que más tiempo te saca, por ejemplo la caja o los pedidos, y el resto se suma después si te sirve.</p></details><details><summary>¿De quién son mis datos?</summary><p>Tuyos. No los vendo ni los comparto. Si un día dejás el servicio, te los entrego en Excel.</p></details><details><summary>¿Quién me atiende si algo falla?</summary><p>Yo, por WhatsApp. Respondo dentro de las 48 h hábiles, y si algo no te deja trabajar, va primero.</p></details></div></div></section>
+<section class="sec cla fin"><div class="w"><h2>De este lado estoy yo, Ignacio</h2><p style="font-size:20px;max-width:30em">Contame cómo trabajás hoy. Te respondo yo, dentro de las 48 h hábiles.</p><a class="b" href="https://wa.me/5492622650502?text=Hola%20Ignacio%2C%20vi%20tu%20web%20y%20quiero%20contarte%20sobre%20mi%20negocio">Escribime por WhatsApp</a><p><a href="mailto:hola@crdigitalar.com">hola@crdigitalar.com</a></p></div></section>
+</main>
+</body>
+</html>

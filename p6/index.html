@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FBE3D6">
+<title>6. Tu negocio en miniatura | CR Digital</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Sora;src:url(/fonts/sora.woff2) format("woff2");font-weight:200 800;font-display:swap}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:Sora,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol,ul,figure{margin:0;padding:0}ol,ul{list-style:none}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2{text-wrap:balance}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+
+body{--c:#F2643D;--f:#FBE3D6;--t:#2A1A3A;color:var(--t);background:var(--f);font-size:17.500px;line-height:1.55;transition:background .7s}
+.w{max-width:1240px;margin:0 auto;padding:0 22px}
+header.w{display:flex;justify-content:space-between;align-items:center;padding-top:16px;position:relative;z-index:3}
+.marca{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;min-height:44px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 26px;border-radius:14px;background:var(--t);color:#fff;font-weight:650;text-decoration:none}
+.b.s{min-height:44px;padding:0 18px;font-size:15.500px;border-radius:11px}
+h1,h2{font-weight:650;letter-spacing:-.05em;line-height:1.02}h1{font-size:clamp(37px,4.700vw,66px)}h2{font-size:clamp(33px,4.200vw,58px)}
+.hero{position:relative;height:calc(100svh - 62px);min-height:640px;max-height:960px}
+.hero .tx{position:absolute;left:max(22px,calc(50vw - 598px));top:clamp(16px,6vh,70px);max-width:500px;display:grid;gap:20px;justify-items:start;z-index:2}
+.hero .tx p{max-width:20em}
+#esc{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:absolute;right:max(22px,calc(50vw - 598px));bottom:34px;width:300px;background:#fff;border-radius:20px;padding:18px 20px;z-index:2;box-shadow:0 26px 50px -26px rgba(42,26,58,.5)}
+.hud .n{font-size:36px;font-weight:650;letter-spacing:-.05em;line-height:1.15}
+.hud p{font-size:14.500px;color:#5F5470}.hud .av{margin-top:10px;padding:9px 12px;border-radius:10px;background:var(--f);color:var(--t);font-weight:600;font-size:14.500px;transition:background .5s}
+.hud .av.ya{background:#FFD9D2;color:#8A1C0A}
+.ru{position:absolute;left:max(22px,calc(50vw - 598px));bottom:34px;display:flex;gap:8px;z-index:2;flex-wrap:wrap;max-width:60%}
+.ru button{min-height:48px;padding:0 17px;border:0;border-radius:12px;background:#fff;font-weight:620;color:var(--t)}.ru [aria-pressed=true]{background:var(--t);color:#fff}
+.sec{padding:112px 0}.bl{background:#fff}
+.cab{display:grid;gap:18px;max-width:760px}
+.pis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:56px;align-items:start}
+.pis figure{transition:transform .5s cubic-bezier(.2,.8,.2,1)}.pis figure:nth-child(even){transform:translateY(44px)}
+.pis img{display:block;width:100%;height:auto;border-radius:24px}
+.pis b{display:block;margin-top:14px;font-size:19px;letter-spacing:-.02em}.pis span{font-size:16px;color:#5F5470}
+.pis.t{grid-template-columns:repeat(3,minmax(0,1fr));max-width:940px}
+.pasos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:44px}.pasos li{border-top:4px solid var(--c);padding-top:18px;transition:border-color .7s}.pasos h3{font-size:19px;letter-spacing:-.02em}
+.dud{max-width:820px;margin-top:88px}.dud summary{padding:18px 0;font-weight:640;font-size:19px;border-top:2px solid rgba(42,26,58,.14);min-height:62px}.dud details p{padding:0 0 22px}
+.fin{background:var(--t);color:#fff}.fin h2{font-size:clamp(42px,6.500vw,92px);max-width:10em}.fin .b{background:var(--c);color:#241015;transition:background .7s}.fin .w{display:grid;gap:26px;justify-items:start}
+@media (max-width:860px){
+ .hero{height:auto;max-height:none;min-height:0;display:grid}.hero .tx{position:static;order:-2;padding:14px 22px 0;gap:14px}.hero h1{font-size:35px}.hero .tx .b{width:100%}
+ #esc{position:static;height:330px}.hud{position:static;width:auto;margin:0 22px 44px}.ru{position:static;max-width:none;flex-wrap:nowrap;order:-1;overflow-x:auto;padding:18px 22px 8px;scrollbar-width:none}.ru button{flex:none}.ru::-webkit-scrollbar{display:none}
+ .sec{padding:80px 0}.pis,.pis.t{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;margin-right:-22px;padding-right:22px;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:36px}.pis figure{scroll-snap-align:start}.pis figure:nth-child(even){transform:none}
+ .pasos{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<script src="/p6/app.js" defer></script>
+</head>
+<body>
+
+<header class="w"><a class="marca" href="/p6/"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="12" fill="#F9F9F7"></rect><text x="24" y="29.5" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-weight="700" font-size="19" letter-spacing="-0.5" fill="#16181D">CR</text><rect x="14" y="34" width="20" height="3.5" rx="1.75" fill="#2563EB"></rect></svg>CR Digital</a><a class="b s" href="https://wa.me/5492622650502?text=Hola%20Ignacio%2C%20vi%20tu%20web%20y%20quiero%20consultarte">Escribime</a></header>
+<main>
+<section class="hero"><canvas id="esc" role="img" aria-label="Un comercio en miniatura: entran clientes, compran, sube la caja y baja el stock"></canvas>
+<div class="tx"><h1>Todo lo que pasa en tu negocio, contado solo</h1><p>Entra gente, vendés, baja el stock. Yo hago la app a medida que lo anota y te lo muestra en el celular.</p><a class="b" id="wa6" href="https://wa.me/5492622650502?text=Hola%20Ignacio%2C%20vi%20tu%20web">Contame cómo es el tuyo</a></div>
+<div class="hud"><p>Ejemplo. Vendiste hoy</p><div class="n" id="n">$ 0</div><p id="v">0 ventas</p><div class="av" id="av">Stock completo</div></div>
+<div class="ru" role="group" aria-label="Elegí un negocio"><button type="button" data-r="ropa" aria-pressed="true">Tienda de ropa</button><button type="button" data-r="almacen" aria-pressed="false">Almacén</button><button type="button" data-r="ferreteria" aria-pressed="false">Ferretería</button><button type="button" data-r="cafe" aria-pressed="false">Cafetería</button></div></section>
+<section class="sec bl"><div class="w"><div class="cab"><h2>Outfit Shop, una tienda de ropa de verdad</h2><p>La tienda, la cuenta de cada clienta, la administración y la caja viven en una sola app. Las pantallas son de ejemplo.</p></div><div class="pis "><figure><img src="/img/outfit-tienda.webp" width="780" height="1400" loading="lazy" alt="Tienda"><figcaption><b>Tienda</b><span>Las clientas miran las prendas y piden desde el celular.</span></figcaption></figure><figure><img src="/img/outfit-clienta.webp" width="780" height="1400" loading="lazy" alt="Clienta"><figcaption><b>Clienta</b><span>Cada clienta entra con su cuenta y ve sus pedidos, lo que pagó y lo que le falta.</span></figcaption></figure><figure><img src="/img/outfit-admin.webp" width="780" height="1400" loading="lazy" alt="Administración"><figcaption><b>Administración</b><span>La dueña ve ventas, ganancia y lo que necesita atención.</span></figcaption></figure><figure><img src="/img/outfit-caja.webp" width="780" height="1400" loading="lazy" alt="Caja"><figcaption><b>Caja</b><span>Cada cobro y cada gasto queda anotado, en efectivo y en virtual.</span></figcaption></figure></div></div></section>
+<section class="sec bl" style="padding-top:40px"><div class="w"><div class="cab"><h2>Y estaciones de servicio que la usan todos los días</h2><p>El dueño dejó de armar la planilla cada noche: sube un archivo y lo ve con sus socios.</p><a class="b" href="/demo/" style="justify-self:start">Probá la demo</a></div><div class="pis t"><figure><img src="/img/demo-tablero.webp" width="780" height="1400" loading="lazy" alt="Resumen"><figcaption><b>Resumen</b><span>Ventas del mes, promedio diario y comparación con el año pasado.</span></figcaption></figure><figure><img src="/img/demo-ventas.webp" width="780" height="1400" loading="lazy" alt="Ventas"><figcaption><b>Ventas</b><span>Cada día y cada producto, con la proyección a fin de mes.</span></figcaption></figure><figure><img src="/img/demo-stock.webp" width="780" height="1400" loading="lazy" alt="Stock"><figcaption><b>Stock</b><span>Cuánto queda en cada tanque y para cuántos días alcanza.</span></figcaption></figure></div></div></section>
+<section class="sec"><div class="w"><h2>Primero te digo si lo necesitás</h2><ol class="pasos"><li><h3>Una charla</h3><p>Me contás cómo trabajás y qué te frena.</p></li><li><h3>Propuesta por escrito</h3><p>Qué se hace, plazo y precio. Cerrada.</p></li><li><h3>La probás con tus datos</h3><p>Verificamos que los números coincidan.</p></li><li><h3>Te acompaño</h3><p>Soporte, respaldo y los ajustes que acordemos.</p></li></ol><div class="dud"><details open><summary>¿Cuánto sale y cuánto tarda?</summary><p>Depende de lo que necesites. Después de la primera charla te paso una propuesta por escrito, con el plazo y el precio cerrados. Es un pago por armar la app y un abono mensual que cubre el alojamiento, el respaldo y el soporte. Hasta que la aceptes no hay ningún compromiso.</p></details><details><summary>¿Tengo que cambiar el sistema que ya uso?</summary><p>No hace falta. Si tu sistema exporta un Excel u otro archivo, la app puede trabajar con eso. Lo miramos juntos antes de empezar.</p></details><details><summary>¿Y si hoy llevo todo en papel?</summary><p>Empezamos por lo que más tiempo te saca, por ejemplo la caja o los pedidos, y el resto se suma después si te sirve.</p></details><details><summary>¿De quién son mis datos?</summary><p>Tuyos. No los vendo ni los comparto. Si un día dejás el servicio, te los entrego en Excel.</p></details><details><summary>¿Quién me atiende si algo falla?</summary><p>Yo, por WhatsApp. Respondo dentro de las 48 h hábiles, y si algo no te deja trabajar, va primero.</p></details></div></div></section>
+<section class="sec fin"><div class="w"><h2>¿Cómo es tu negocio?</h2><p>Contámelo como se lo contarías a un amigo. Te respondo yo, Ignacio, dentro de las 48 h hábiles.</p><a class="b" href="https://wa.me/5492622650502?text=Hola%20Ignacio%2C%20vi%20tu%20web.%20Te%20cuento%20c%C3%B3mo%20es%20mi%20negocio%3A%20">Escribime por WhatsApp</a><p><a href="mailto:hola@crdigitalar.com">hola@crdigitalar.com</a></p></div></section>
+</main>
+</body>
+</html>
