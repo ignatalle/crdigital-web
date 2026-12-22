@@ -5,10 +5,9 @@ Sitio de la agencia: https://crdigitalar.com. **Repositorio PÚBLICO:** nunca po
 ## 🧵 Antes de trabajar
 Leer en el Project **CR-DIGITAL** de claude.ai: `bitacora.md` (el hilo), `organizacion.md` (punto Web) y `plan-web.md`. Mientras trabajás, actualizar **Estado actual** acá y agregar una entrada en `bitacora.md` del Project.
 
-## Estado actual (21/12/2026)
-- **Publicada:** v5 "tarjeta de presentación" (10/11) + foto de Ignacio (16/11, PR #1). Web terminada.
+## Estado actual (22/12/2026)
+- **✅ PUBLICADA 22/12 ("confirmo, publiquemos" de Igna): versión "Elegí tu negocio" (PR #3).** Sale de combinar los prototipos: base 3 + pregunta de la 9 + horas de la 10 + barra de la 7. Igna confirmó los compromisos de las preguntas frecuentes (pago + abono, 48 h hábiles, datos en Excel). Próximo: SEO.
 - **PUBLICADO 19/12 ("publica" de Igna):** botón "Probá la demo" en el caso real + `/demo/*` → `https://crdigital-demo.netlify.app/demo/:splat` (200) en `netlify.toml`. La demo vive en el sitio `crdigital-demo` (rama `demo` de un repo privado). Ojo: Netlify ignora la barra final al comparar, por eso no hay regla aparte para `/demo`.
-- **EN VISTA PREVIA (22/12, rama `retoque-diseno`, PR #3, https://deploy-preview-3--crdigital.netlify.app, NO unir hasta "publiquemos"): versión FINAL "Elegí tu negocio".** Sale de combinar los prototipos: base 3 (app que cambia por rubro) + pregunta de la 9 + horas por mes de la 10 + barra de dos lados de la 7. Los 16 prototipos quedan en los PR #4 y #5 (no unir; cerrar al publicar).
 - Rechazado antes: "cuaderno y pantalla". Reemplazado: "de ruido a tablero" (en el historial de la rama, commit d370b96).
 
 ## Cómo es
