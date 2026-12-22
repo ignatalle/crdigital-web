@@ -8,7 +8,7 @@ Leer en el Project **CR-DIGITAL** de claude.ai: `bitacora.md` (el hilo), `organi
 ## Estado actual (21/12/2026)
 - **Publicada:** v5 "tarjeta de presentación" (10/11) + foto de Ignacio (16/11, PR #1). Web terminada.
 - **PUBLICADO 19/12 ("publica" de Igna):** botón "Probá la demo" en el caso real + `/demo/*` → `https://crdigital-demo.netlify.app/demo/:splat` (200) en `netlify.toml`. La demo vive en el sitio `crdigital-demo` (rama `demo` de un repo privado). Ojo: Netlify ignora la barra final al comparar, por eso no hay regla aparte para `/demo`.
-- **EN VISTA PREVIA (21/12, rama `retoque-diseno`, NO unir hasta "publiquemos"):** retoque de diseño "cuaderno y pantalla". Mismos textos y 5 bloques; cambia el diseño, las capturas son de la demo real y se suma `img/compartir.jpg` (imagen al mandar el link por WhatsApp).
+- **EN VISTA PREVIA (21/12, rama `retoque-diseno`, PR #3, https://deploy-preview-3--crdigital.netlify.app, NO unir hasta "publiquemos"):** retoque de diseño "cuaderno y pantalla". Mismos textos y 5 bloques; cambia el diseño, las capturas son de la demo real y se suma `img/compartir.jpg` (imagen al mandar el link por WhatsApp).
 
 ## Cómo es
 - Sitio estático: `index.html`, `favicon.svg`, `robots.txt`, `sitemap.xml`, `netlify.toml`, `img/`, `fonts/`. Sin JS (si hace falta, `js/app.js`: la CSP permite scripts propios, nada externo; sin `connect-src`, cualquier API va por una función propia de Netlify).
