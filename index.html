@@ -145,7 +145,7 @@ input[type=range]{grid-column:1/-1;width:100%;height:44px;margin:0;accent-color:
 .tel{position:absolute;left:50%;top:50%;height:min(78svh,690px);max-height:calc(100% - 60px);aspect-ratio:780/1400;transform:translate(-50%,-50%);border-radius:36px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}.tel img{width:100%;height:100%;display:block;-webkit-user-drag:none}
 .bar{position:absolute;inset:0 auto 0 var(--p);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(58,16,39,.25)}
 .bar button{position:absolute;left:50%;top:64%;width:64px;height:64px;margin:-32px;border-radius:50%;border:0;background:#fff;color:#3A1027;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:ew-resize;touch-action:none}.bar svg{width:30px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.izq>.ya{font-size:16px;order:10}.ya a{display:inline-block;padding:10px 0;text-underline-offset:4px;text-decoration-thickness:1px}.yo{display:flex;align-items:center;gap:16px;margin-top:26px;font-size:18px}.yo img{width:76px;height:76px;border-radius:50%;object-fit:cover}
+.izq>.ya{font-size:16px;order:10}.real .ya{font-size:17px}.ya a{display:inline-block;padding:10px 0;text-underline-offset:4px;text-decoration-thickness:1px}.yo{display:flex;align-items:center;gap:16px;margin-top:26px;font-size:18px}.yo img{width:76px;height:76px;border-radius:50%;object-fit:cover}
 .flota{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9;min-height:50px;padding:0 20px;border-radius:15px;box-shadow:0 10px 30px -8px rgba(0,0,0,.5);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .7s}.flota.si{opacity:1;visibility:visible;transform:none}
 @media (hover:hover){.b:hover{filter:brightness(1.07)}}
 @media (max-width:960px){.caja{grid-template-columns:minmax(0,1fr)}.real .txt{grid-template-columns:minmax(0,1fr)}.tres{grid-template-columns:repeat(3,min(78vw,320px));overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:22px;gap:12px;margin:36px -22px 0;padding:0 22px;scrollbar-width:none}.tres::-webkit-scrollbar{display:none}.tres li{scroll-snap-align:start;height:540px;padding:22px 22px 0}.tres h3{font-size:21px}}
@@ -194,7 +194,7 @@ input[type=range]{grid-column:1/-1;width:100%;height:44px;margin:0;accent-color:
 </section>
 
 <section class="real" id="estaciones"><div class="w">
-<div class="txt"><h2>Ya funciona todos los días en estaciones de servicio</h2><div><p>El dueño armaba el control de ventas en Excel, todas las noches. Ahora sube el archivo de su sistema y él y sus socios lo ven desde el celular.</p><a class="b" href="/demo/">Probá la demo</a><p class="g">Sin registrarte. Los datos de la demo son de ejemplo.</p></div></div>
+<div class="txt"><h2>Ya funciona todos los días en estaciones de servicio</h2><div><p>El dueño armaba el control de ventas en Excel, todas las noches. Ahora sube el archivo de su sistema y él y sus socios lo ven desde el celular.</p><a class="b" href="/demo/">Probá la demo</a><p class="g">Sin registrarte. Los datos de la demo son de ejemplo.</p><p class="ya"><a href="/estaciones-de-servicio/">Cómo funciona en una estación de servicio</a></p></div></div>
 <ul class="tres"><li><h3>Cuánto vendió y cómo viene el mes</h3><img src="/img/demo-tablero.webp" width="780" height="1400" loading="lazy" alt="Demo: litros vendidos en el mes, promedio diario y comparación con el año anterior"></li><li><h3>Qué se vende, día por día</h3><img src="/img/demo-ventas.webp" width="780" height="1400" loading="lazy" alt="Demo: ventas por día y proyección por producto"></li><li><h3>Para cuántos días alcanza cada tanque</h3><img src="/img/demo-stock.webp" width="780" height="1400" loading="lazy" alt="Demo: cuánto queda en cada tanque y para cuántos días alcanza"></li></ul>
 </div></section>
 
@@ -221,7 +221,7 @@ input[type=range]{grid-column:1/-1;width:100%;height:44px;margin:0;accent-color:
 <div class="cuad" id="cuad" aria-hidden="true"></div>
 <label>Minutos por día <b id="vm">45</b><input type="range" id="min" min="5" max="120" step="5" value="45"></label>
 <label>Días por semana <b id="vd">5</b><input type="range" id="dias" min="1" max="7" value="5"></label>
-<p class="g">Cada cuadrado es una hora. Cuánto te ahorrás depende de la tarea: lo vemos en la charla.</p>
+<p class="g">Cada cuadrado es una hora. Cuánto te ahorrás depende de la tarea: lo vemos por WhatsApp.</p>
 </div></div>
 </div></section>
 
@@ -240,10 +240,10 @@ input[type=range]{grid-column:1/-1;width:100%;height:44px;margin:0;accent-color:
 
 <section class="como"><div class="w">
 <h2>Primero te digo si lo necesitás</h2>
-<div class="yo"><img src="/img/ignacio-casado.jpg" alt="Ignacio Casado" width="76" height="76" loading="lazy"><p>Soy Ignacio Casado, fundador. Hablás directo conmigo, de la primera charla al soporte.</p></div>
-<ol><li><div><h3>Una charla</h3><p>Me contás cómo trabajás y qué te frena.</p></div></li><li><div><h3>Propuesta por escrito</h3><p>Qué se hace, plazo y precio. Cerrada.</p></div></li><li><div><h3>La probás con tus datos</h3><p>Verificamos que los números coincidan.</p></div></li><li><div><h3>Te acompaño</h3><p>Soporte, respaldo y los ajustes que acordemos.</p></div></li></ol>
+<div class="yo"><img src="/img/ignacio-casado.jpg" alt="Ignacio Casado" width="76" height="76" loading="lazy"><p>Soy Ignacio Casado, fundador. Te respondo yo, por WhatsApp, del primer mensaje al soporte.</p></div>
+<ol><li><div><h3>Me escribís</h3><p>Me contás cómo trabajás y qué te frena.</p></div></li><li><div><h3>Propuesta por escrito</h3><p>Qué se hace, plazo y precio. Cerrada.</p></div></li><li><div><h3>La probás con tus datos</h3><p>Verificamos que los números coincidan.</p></div></li><li><div><h3>Te acompaño</h3><p>Soporte, respaldo y los ajustes que acordemos.</p></div></li></ol>
 <div class="faq"><h2>Lo que conviene saber</h2><div>
-<details open><summary>¿Cuánto sale y cuánto tarda?</summary><p>Depende de lo que necesites. Después de la primera charla te paso una propuesta por escrito, con el plazo y el precio cerrados. Es un pago por armar la app y un abono mensual que cubre el alojamiento, el respaldo y el soporte. Hasta que la aceptes no hay ningún compromiso.</p></details>
+<details open><summary>¿Cuánto sale y cuánto tarda?</summary><p>Depende de lo que necesites. Me contás por WhatsApp cómo trabajás y te paso una propuesta por escrito, con el plazo y el precio cerrados. Es un pago por armar la app y un abono mensual que cubre el alojamiento, el respaldo y el soporte. Hasta que la aceptes no hay ningún compromiso.</p></details>
 <details><summary>¿Tengo que cambiar el sistema que ya uso?</summary><p>No hace falta. Si tu sistema exporta un Excel u otro archivo, la app puede trabajar con eso. Lo miramos juntos antes de empezar.</p></details>
 <details><summary>¿Y si hoy llevo todo en papel?</summary><p>Empezamos por lo que más tiempo te saca, por ejemplo la caja o los pedidos, y el resto se suma después si te sirve.</p></details>
 <details><summary>¿De quién son mis datos?</summary><p>Tuyos. No los vendo ni los comparto. Si un día dejás el servicio, te los entrego en Excel.</p></details>
@@ -255,7 +255,7 @@ input[type=range]{grid-column:1/-1;width:100%;height:44px;margin:0;accent-color:
 <h2 id="fh">¿Armamos la de tu negocio?</h2>
 <p class="msg">Escribime y contame cómo trabajás hoy. Te respondo yo, Ignacio, dentro de las 48 h hábiles.</p>
 <a class="b" data-wa="fin" href="https://wa.me/5492622650502?text=Hola%20Ignacio%2C%20vi%20tu%20web%20y%20quiero%20una%20app%20para%20mi%20negocio">Escribime por WhatsApp</a>
-<p class="pie">CR Digital, de Ignacio Casado. Trabajo a distancia con negocios de toda Argentina. <a href="mailto:hola@crdigitalar.com">hola@crdigitalar.com</a></p>
+<p class="pie">CR Digital, de Ignacio Casado. Trabajo a distancia con negocios de toda Argentina. <a href="mailto:hola@crdigitalar.com">hola@crdigitalar.com</a> · <a href="/estaciones-de-servicio/">App para estaciones de servicio</a></p>
 </div></section>
 </main>
 <a class="b flota" id="flota" data-wa="flota" href="https://wa.me/5492622650502?text=Hola%20Ignacio%2C%20estoy%20mirando%20tu%20web">WhatsApp</a>
